@@ -4,6 +4,8 @@
 > Locked Bootloader (`Verified Boot Green`) · Widevine L1 · SELinux Enforcing · Unified Local OTA (Stock & KernelSU)
 
 > 💡 **더 깔끔한 웹 버전 (기기 필터 · 한국어/English 전환 지원):** 👉 [패치내역 웹페이지 바로가기 (Korean)](https://xoey0814.github.io/oneui9-lenovo-changelog/) · [English](https://xoey0814.github.io/oneui9-lenovo-changelog/?lang=en)
+>
+> **지원 범위:** 갤럭시 스토어·Good Lock·DeX·세컨드 스크린 등 대부분 정상 작동 (제외: **Knox 관련 서비스**, **퍼스널 데이터 인텔리전스**, **온디바이스 오프라인 AI** — 원본 SM-X840/X940이 미디어텍 기반이라 스냅드래곤용 오프라인 AI 다운로드 불가로 갤럭시 스토어 업데이트 차단)
 
 ---
 
@@ -96,7 +98,7 @@
 <summary><strong>Release v1.0 (2026-12-08 · 첫 정식 배포 · Prep Tool v1.2.5)</strong> — Verified Boot Green · Widevine L1 · 통합 로컬 OTA · 고속 부팅</summary>
 
 #### 양 기기 공통
-- **부트로더 잠금(`Verified Boot Green`) · Widevine L1 · SELinux Enforcing 정식 달성** (Knox 전용 앱 제외 One UI 핵심 기능 전체 작동).
+- **부트로더 잠금(`Verified Boot Green`) · Widevine L1 · SELinux Enforcing 정식 달성** (Knox 관련 서비스·퍼스널 데이터 인텔리전스·오프라인 AI 제외 대부분의 One UI 핵심 기능 작동).
 - **순정/KernelSU 통합 단일 로컬 OTA** & **`OneUI_Prep_Tool v1.2.5`**(9008 드라이버 + 내장 6-LUN EDL 플래셔).
 - 첫 부팅 46초 지연 해결(20초대 부팅) · 안면 인식 · 순정 ZuiCamera · RAM Plus 진성 ON/OFF · 30Hz 유휴 드롭 & 앱별 주사율 · 제스처 · SD/OTG · SMB3.
 
