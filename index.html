@@ -58,14 +58,27 @@
       color: var(--text);
       line-height: 1.65;
     }
-    .wrap { max-width: 900px; margin: 0 auto; padding: 28px 16px 64px; }
+    .wrap { max-width: 900px; margin: 0 auto; padding: 26px 16px 64px; }
     header { margin-bottom: 16px; }
-    h1 { font-size: 1.7rem; margin: 0 0 8px; letter-spacing: -0.02em; }
-    .sub { color: var(--muted); font-size: 0.94rem; margin: 0 0 12px; }
+    .top-row { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    h1 { font-size: 1.68rem; margin: 0 0 6px; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); font-size: 0.93rem; margin: 0 0 12px; }
+
+    .lang-switch {
+      display: inline-flex; padding: 3px; border-radius: 999px;
+      background: var(--card); border: 1px solid var(--border); flex-shrink: 0;
+    }
+    .lang-btn {
+      border: 0; background: transparent; color: var(--muted);
+      padding: 5px 12px; border-radius: 999px; font-size: 0.83rem; font-weight: 700;
+      cursor: pointer; transition: 0.15s ease;
+    }
+    .lang-btn.active { background: var(--accent); color: #fff; }
+
     .device-legend { display: flex; flex-wrap: wrap; gap: 8px; }
     .legend-chip {
       display: inline-flex; align-items: center; gap: 6px;
-      font-size: 0.82rem; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      font-size: 0.81rem; font-weight: 700; padding: 4px 10px; border-radius: 999px;
       border: 1px solid var(--border); background: var(--card);
     }
     .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
@@ -78,67 +91,70 @@
       background: var(--bg);
       padding: 12px 0 14px;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 20px;
-      display: flex; flex-direction: column; gap: 10px;
+      margin-bottom: 18px;
+      display: flex; flex-direction: column; gap: 9px;
     }
     .filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
-    .filter-label { font-size: 0.78rem; font-weight: 700; color: var(--muted); margin-right: 4px; }
+    .filter-label { font-size: 0.78rem; font-weight: 700; color: var(--muted); min-width: 34px; }
     .pill {
       border: 1px solid var(--border); background: var(--card); color: var(--text);
-      padding: 6px 13px; border-radius: 999px; font-size: 0.86rem; font-weight: 600;
+      padding: 6px 13px; border-radius: 999px; font-size: 0.85rem; font-weight: 600;
       cursor: pointer; transition: 0.15s ease;
     }
     .pill:hover { border-color: var(--accent); color: var(--accent); }
     .pill.active { background: var(--accent); border-color: var(--accent); color: #fff; }
     .pill.dev-y700.active { background: var(--y700-badge); border-color: var(--y700-badge); color: #fff; }
     .pill.dev-yoga.active { background: var(--yoga-badge); border-color: var(--yoga-badge); color: #fff; }
+    .pill.ghost { margin-left: auto; font-size: 0.8rem; color: var(--muted); }
 
     .card {
       background: var(--card); border: 1px solid var(--border);
-      border-radius: 20px; padding: 22px 24px; margin-bottom: 18px;
+      border-radius: 18px; margin-bottom: 14px;
       box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+      overflow: hidden;
     }
     .hidden { display: none !important; }
-    .ver-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
-    .ver-title { font-size: 1.28rem; font-weight: 800; margin: 0; }
-    .date { color: var(--muted); font-size: 0.86rem; margin-left: auto; }
+    .ver-toggle {
+      width: 100%; border: 0; background: transparent; color: inherit;
+      padding: 18px 22px; text-align: left; cursor: pointer;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      font-family: inherit;
+    }
+    .ver-toggle:hover { background: rgba(127,127,127,0.04); }
+    .ver-title { font-size: 1.2rem; font-weight: 800; margin: 0; }
+    .ver-summary {
+      width: 100%; color: var(--muted); font-size: 0.87rem;
+      margin-top: 2px; font-weight: 500;
+    }
+    .date { color: var(--muted); font-size: 0.85rem; margin-left: auto; }
+    .chev {
+      font-size: 0.9rem; color: var(--muted); transition: transform 0.18s ease;
+      margin-left: 6px; display: inline-block;
+    }
+    .card.open .chev { transform: rotate(180deg); }
+    .card-body { display: none; padding: 0 22px 20px; border-top: 1px solid var(--border); }
+    .card.open .card-body { display: block; padding-top: 14px; }
+
     .tag {
-      font-size: 0.75rem; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+      font-size: 0.74rem; font-weight: 700; padding: 3px 9px; border-radius: 999px;
       background: var(--accent-soft); color: var(--accent);
     }
     .tag.latest { background: var(--new); color: #fff; }
     .tag.tool { background: var(--tool-soft); color: var(--tool); border: 1px solid var(--tool-border); }
 
     .sec-block {
-      border-radius: 14px;
-      padding: 14px 16px;
-      margin-top: 12px;
+      border-radius: 14px; padding: 14px 16px; margin-top: 12px;
       border: 1px solid var(--border);
     }
-    .sec-block:first-of-type { margin-top: 0; }
-    .sec-block.common {
-      background: transparent;
-      border-left: 4px solid var(--accent);
-    }
-    .sec-block.y700 {
-      background: var(--y700-soft);
-      border-color: var(--y700-border);
-      border-left: 4px solid var(--y700);
-    }
-    .sec-block.yoga {
-      background: var(--yoga-soft);
-      border-color: var(--yoga-border);
-      border-left: 4px solid var(--yoga);
-    }
-    .sec-block.tool {
-      background: var(--tool-soft);
-      border-color: var(--tool-border);
-      border-left: 4px solid var(--tool);
-    }
+    .sec-block:first-child { margin-top: 0; }
+    .sec-block.common { background: transparent; border-left: 4px solid var(--accent); }
+    .sec-block.y700 { background: var(--y700-soft); border-color: var(--y700-border); border-left: 4px solid var(--y700); }
+    .sec-block.yoga { background: var(--yoga-soft); border-color: var(--yoga-border); border-left: 4px solid var(--yoga); }
+    .sec-block.tool { background: var(--tool-soft); border-color: var(--tool-border); border-left: 4px solid var(--tool); }
 
     .sec-head {
       display: flex; align-items: center; gap: 8px;
-      font-size: 0.94rem; font-weight: 800; margin: 0 0 8px;
+      font-size: 0.93rem; font-weight: 800; margin: 0 0 8px;
     }
     .sec-block.common .sec-head { color: var(--accent); }
     .sec-block.y700 .sec-head { color: var(--y700); }
@@ -147,7 +163,6 @@
 
     .dev-badge {
       font-size: 0.72rem; font-weight: 800; padding: 2px 8px; border-radius: 6px;
-      letter-spacing: 0.01em;
     }
     .sec-block.common .dev-badge { background: var(--accent-soft); color: var(--accent); }
     .sec-block.y700 .dev-badge { background: var(--y700-badge); color: #fff; }
@@ -155,47 +170,56 @@
     .sec-block.tool .dev-badge { background: var(--tool-badge); color: #fff; }
 
     ul { margin: 0; padding-left: 19px; }
-    li { margin-bottom: 6px; font-size: 0.94rem; }
+    li { margin-bottom: 6px; font-size: 0.93rem; }
     li:last-child { margin-bottom: 0; }
     li strong { color: var(--text); }
     code {
       font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-      font-size: 0.86em; padding: 1px 5px; border-radius: 5px;
-      background: rgba(127, 127, 127, 0.14);
+      font-size: 0.85em; padding: 1px 5px; border-radius: 5px;
+      background: rgba(127, 127, 127, 0.15);
     }
 
     .note-box {
-      margin-top: 14px; padding: 12px 15px; border-radius: 12px;
-      background: var(--accent-soft); font-size: 0.88rem; color: var(--text);
+      margin-top: 12px; padding: 12px 15px; border-radius: 12px;
+      background: var(--accent-soft); font-size: 0.88rem;
     }
     .note-box ul { margin-top: 4px; }
-    .note-box li { font-size: 0.87rem; margin-bottom: 4px; }
+    .note-box li { font-size: 0.86rem; margin-bottom: 4px; }
 
     .info-card {
       background: var(--card); border: 1px solid var(--border);
-      border-radius: 18px; padding: 18px 22px; margin-bottom: 18px;
-      font-size: 0.9rem;
+      border-radius: 16px; padding: 16px 20px; margin-top: 18px;
+      font-size: 0.89rem;
     }
-    .info-card h3 { margin: 0 0 8px; font-size: 1rem; }
+    .info-card h3 { margin: 0 0 8px; font-size: 0.98rem; }
 
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
-    footer { text-align: center; color: var(--muted); font-size: 0.83rem; margin-top: 28px; line-height: 1.8; }
+    footer { text-align: center; color: var(--muted); font-size: 0.82rem; margin-top: 26px; line-height: 1.85; }
 
     @media (max-width: 600px) {
-      .card { padding: 16px 15px; border-radius: 16px; }
-      .date { margin-left: 0; width: 100%; }
-      .sec-block { padding: 12px 13px; }
+      .ver-toggle { padding: 15px; }
+      .card-body { padding: 0 15px 16px; }
+      .date { margin-left: 0; }
+      .pill.ghost { margin-left: 0; }
     }
   </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <h1>One UI 9.0 (Android 17) 포팅 패치내역</h1>
-    <p class="sub">부트로더 잠금 (Verified Boot Green) · Widevine L1 · 순정(비루팅)/KernelSU 통합 로컬 OTA 지원</p>
+    <div class="top-row">
+      <div>
+        <h1 id="ui-title"></h1>
+        <p class="sub" id="ui-sub"></p>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button class="lang-btn active" data-lang="ko">한국어</button>
+        <button class="lang-btn" data-lang="en">English</button>
+      </div>
+    </div>
     <div class="device-legend">
-      <span class="legend-chip"><span class="dot common"></span>양 기기 공통</span>
+      <span class="legend-chip"><span class="dot common"></span><span id="leg-common"></span></span>
       <span class="legend-chip"><span class="dot y700"></span>Lenovo Legion Y700 4Gen (TB322FC)</span>
       <span class="legend-chip"><span class="dot yoga"></span>YogaPad Pro 12.7 (TB520FU)</span>
     </div>
@@ -203,9 +227,9 @@
 
   <nav class="sticky-bar">
     <div class="filter-row" id="ver-tabs">
-      <span class="filter-label">버전</span>
-      <button class="pill active" data-ver="all">전체 보기</button>
-      <button class="pill" data-ver="v1.5">v1.5 (최신)</button>
+      <span class="filter-label" id="lbl-ver"></span>
+      <button class="pill active" data-ver="all" id="btn-all-ver"></button>
+      <button class="pill" data-ver="v1.5" id="btn-v15"></button>
       <button class="pill" data-ver="v1.4">v1.4</button>
       <button class="pill" data-ver="v1.3">v1.3</button>
       <button class="pill" data-ver="v1.2">v1.2</button>
@@ -213,256 +237,17 @@
       <button class="pill" data-ver="v1.0">v1.0</button>
     </div>
     <div class="filter-row" id="dev-tabs">
-      <span class="filter-label">기기</span>
-      <button class="pill active" data-dev="all">전체 기기</button>
+      <span class="filter-label" id="lbl-dev"></span>
+      <button class="pill active" data-dev="all" id="btn-all-dev"></button>
       <button class="pill dev-y700" data-dev="y700">Lenovo Legion Y700 4Gen</button>
       <button class="pill dev-yoga" data-dev="yoga">YogaPad Pro 12.7</button>
+      <button class="pill ghost" id="btn-toggle-all" type="button"></button>
     </div>
   </nav>
 
-  <!-- ==================== v1.5 ==================== -->
-  <article class="card" data-ver="v1.5">
-    <div class="ver-head">
-      <h2 class="ver-title">Release v1.5</h2>
-      <span class="tag latest">최신</span>
-      <span class="tag tool">Prep Tool v1.3.1</span>
-      <span class="date">2026-12-16</span>
-    </div>
+  <main id="cards-root"></main>
 
-    <section class="sec-block common" data-scope="common">
-      <div class="sec-head"><span class="dev-badge">공통</span> 양 기기 공통 변경점</div>
-      <ul>
-        <li><strong>로컬 OTA 무한 재부팅·비행기모드 먹통 3단계 근본 해결:</strong> 재부팅 전 앱 사전 최적화(Pre-reboot Dexopt), 안전 체크포인트, 삼성 복구모드 오작동 차단을 적용했습니다. 업데이트 후 강제 전원 끄기 없이 '지금 다시 시작' 한 번으로 약 20초 만에 데이터·앱 그대로 정상 부팅됩니다.</li>
-        <li><strong>북커버(폴리오 커버) 삼성 순정 메뉴 일원화:</strong> 펜 설정 내 중복 '폴리오 커버' 메뉴를 제거하고, 삼성 정품과 동일하게 <code>[설정 → 유용한 기능 → 액세서리]</code>의 '화면을 자동으로 켜고 끄기'·'자동 잠금해제'가 바로 작동하도록 통합했습니다. (OFF 시 센서 즉시 해제, 비보안 스와이프 잠금만 자동 해제)</li>
-        <li><strong>주사율 고정모드 앱별 설정 지원 &amp; 최적화모드 전환 개선:</strong> 고정모드(예: 120Hz)에서도 앱별 주사율(예: 60Hz)이 정확히 적용·복귀되며, 최적화모드의 홈↔앱 전환 끊김을 완화하면서도 터치 종료 직후 절전 하강(120→60→30Hz)은 유지합니다. 유휴 폴링 제거로 10분+ 딥슬립 소모 <code>0 mAh</code>·CPU <code>0.0~0.1%</code> 확인. <em>(모바일 게임 팁: 최적화모드 유지 + 앱별 재생률에서 해당 게임만 120Hz 지정 권장)</em></li>
-        <li><strong>기본 홈·하단 독바 아이콘 크기 확대 &amp; 가로모드/Home Up 1:1 동기화:</strong> 기본 아이콘 크기를 약 14~15% 키우고, 가로 모드 독바 미적용 버그를 수정했습니다. Good Lock Home Up 크기 조절 시 세로·가로 모두 독바가 잘림 없이 1:1로 따라옵니다.</li>
-        <li><strong>블루투스 오디오 호환성 영구 유지:</strong> v1.4의 게임 오디오 무음·지지직 방지 및 AAC/LDAC 패치가 v1.5 및 향후 모든 업데이트에서 자동 유지되도록 개선했습니다.</li>
-      </ul>
-    </section>
-
-    <section class="sec-block yoga" data-scope="yoga">
-      <div class="sec-head"><span class="dev-badge">YogaPad Pro 12.7 전용</span> TB520FU</div>
-      <ul>
-        <li><strong>OneUI_Prep_Tool v1.3.1 — 픽셀OS(11월) 등 고보안패치 롤백 인덱스 0 자동 초기화:</strong> <code>lapiSwitch</code>(GPLv3) 기술을 안전하게 통합했습니다. 부트로더 잠금 상태에서 상위 보안패치 롬이 감지되면 자동 안내·활성화되며, 버튼 한 번으로 롤백 0 초기화 → 순정 리커버리 원복 → One UI 9(8월) 연속 설치까지 진행합니다. (공식 OTA 정상 수신 · 순정 8월 복원권 유지 · NO-WIPE 호환 · 언락 기기 자동 차단)</li>
-        <li><strong>비공식 펜 AP602U (Tab Pen Pro 2) 진동 &amp; 엄지 더블클릭 대폭 개선:</strong> PixelOS 최신 코드와 대조해 BLE GATT 타임아웃 끊김 방지, 필기 진동 피드백 활성화, 펜촉 터치 직전 진동 꺼짐 수정 및 엄지 버튼 더블클릭 호환성을 보강했습니다. <em>(공식 전용 펜은 AP600U / 후면 테일 버튼은 순정·PixelOS 모두 미지원)</em></li>
-      </ul>
-    </section>
-
-    <section class="sec-block tool" data-scope="common">
-      <div class="sec-head"><span class="dev-badge">PC 도구</span> OneUI_Prep_Tool v1.3.1</div>
-      <ul>
-        <li><strong>One UI 홈·퀵패널·주요 시스템 설정 백업/복원 보강</strong> 및 오픈소스 전체 소스·GPLv3 라이선스 동봉 제공. (롤백 초기화가 불필요한 기기 및 Y700 4Gen에서는 해당 옵션 자동 비활성화)</li>
-      </ul>
-    </section>
-
-    <div class="note-box">
-      <strong>v1.5 업데이트 &amp; 참고 사항</strong>
-      <ul>
-        <li><strong>로컬 OTA (v1.4 → v1.5):</strong> Y700 4Gen 약 69MB / YogaPad Pro 12.7(PRC·ROW 통합) 약 55MB · 순정/KSU 공용. (v1.0~v1.3 사용자는 v1.4 OTA 경유 또는 풀롬 NO-WIPE 설치)</li>
-        <li><strong>미지원 확정:</strong> 비공개 폴더/갤러리 비공개 앨범(삼성 Knox 하드웨어 의존), 삼성 듀얼 오디오(SW A2DP 출력 모듈 부재 — 일반 블루투스 안정성 보호).</li>
-        <li><strong>Play Integrity:</strong> 우회 모듈 미내장이 원칙이며, 필요 시 루팅 후 <a href="https://gall.dcinside.com/mgallery/board/view/?id=andtabcus&no=26488" target="_blank" rel="noopener">주딱 가이드 글</a>을 참고해 셀프 패치하세요.</li>
-      </ul>
-    </div>
-  </article>
-
-  <!-- ==================== v1.4 ==================== -->
-  <article class="card" data-ver="v1.4">
-    <div class="ver-head">
-      <h2 class="ver-title">Release v1.4</h2>
-      <span class="date">2026-12-15</span>
-    </div>
-
-    <section class="sec-block common" data-scope="common">
-      <div class="sec-head"><span class="dev-badge">공통</span> 양 기기 공통 변경점</div>
-      <ul>
-        <li><strong>블루투스 이어폰 게임 소리 먹통·지지직·무음 전면 해결 &amp; AAC/LDAC 복구:</strong> 음악·영상 후 게임 진입 시 무음 및 홈 복귀 먹통, 게임 중 볼륨 조절 지지직거림을 해결하고 AAC·LDAC 코덱을 복구했습니다. (에어팟·버즈2/3/4 프로·샥즈 정상 출력 / 충돌 원인 삼성 SSC·UHQ 비활성화)</li>
-        <li><strong>Dolby Atmos (돌비 애트모스) 정상 복구:</strong> Apple Music 등 지원 앱에서 Dolby Atmos 공간 음향이 정상 인식·재생됩니다.</li>
-        <li><strong>외장 모니터(USB-C DP) 화면 잘림 해결 &amp; 메뉴 재배치:</strong> 4K 30Hz 고정 및 FHD 1/4 축소 잘림을 해결해 <strong>4K 60Hz / QHD·FHD 120Hz</strong> 실제 출력을 지원하며, <code>[외부 디스플레이]</code> 메뉴를 <code>[디스플레이]</code>·<code>[유용한 기능]</code>으로 옮겼습니다. <em>(해상도를 낮췄다 다시 4K 60Hz로 올릴 때 화면이 안 나오면 '유지' 후 케이블 1회 재연결)</em></li>
-        <li><strong>삼성 DeX 터치패드 커서 완전 복구:</strong> DeX 확장 모드에서 '태블릿을 터치패드로 사용하기' 사용 시 손가락·펜 커서가 정상 작동합니다.</li>
-        <li><strong>선명한 화면 고급 설정 색상 튐 해결:</strong> 색온도·RGB 조절 시 노란색↔하얀색 튐을 잡고 '편안하게 화면 보기'를 부드럽게 개선했습니다.</li>
-        <li><strong>편의 기능 보강:</strong> 삼성 게임 부스터 <strong>실시간 FPS 표시 복구</strong> · 레노버 게임 보기(종횡비) 여백을 <strong>순수 검정색</strong>으로 변경 · Play 스토어 '디바이스 케어' 업데이트 불가 항목 루팅 없이 숨김 · 화면 자동 꺼짐 <strong>'30분'·'사용 안 함(무제한)'</strong> 추가.</li>
-      </ul>
-    </section>
-
-    <section class="sec-block yoga" data-scope="yoga">
-      <div class="sec-head"><span class="dev-badge">YogaPad Pro 12.7 전용</span> TB520FU</div>
-      <ul>
-        <li><strong>PRC/ROW 단일 통합 Delta OTA 구조 도입:</strong> v1.2→v1.3 업데이트 설치 루프를 완전 해결하고, 내수(PRC)·글로벌(ROW) 구분 없이 통합 파일 1개로 안전 업데이트 및 정확한 오류 안내를 지원합니다.</li>
-        <li><strong>펜 충전 팝업 무한 깜빡임 수정 &amp; 펜 호환성 개선:</strong> 무선 충전 시 "충전 중 xx%" 팝업 1초 반복 깜빡임을 수정하고, 비공식 펜 <code>AP602U</code> 모델명 구분·1차 진동 피드백을 보강했습니다. <em>(공식 펜: YogaPad Pro = AP600U / Y700 4Gen = AP500U·AP501U)</em></li>
-      </ul>
-    </section>
-  </article>
-
-  <!-- ==================== v1.3 ==================== -->
-  <article class="card" data-ver="v1.3">
-    <div class="ver-head">
-      <h2 class="ver-title">Release v1.3</h2>
-      <span class="tag tool">Prep Tool v1.2.7</span>
-      <span class="date">2026-12-14</span>
-    </div>
-
-    <section class="sec-block common" data-scope="common">
-      <div class="sec-head"><span class="dev-badge">공통</span> 양 기기 공통 변경점</div>
-      <ul>
-        <li><strong>Zero-LSPosed 전 기능 네이티브 내장:</strong> 모든 패치·설정을 롬 자체에 내장해 비루팅 순정 사용자도 별도 모듈 없이 100% 동일하게 사용할 수 있습니다.</li>
-        <li><strong>클린 설치(초기화) 후 USB 파일 전송·디버깅 오류 수정:</strong> 첫 부팅부터 MTP 파일 전송 및 알림이 바로 뜨며, 충전만 모드에서도 USB 디버깅을 켜면 재부팅 없이 즉시 연결됩니다.</li>
-        <li><strong>블루투스 음향·LDAC·멀티포인트 개선:</strong> 무음·갑작스러운 볼륨 튐·LDAC 연결 및 버즈4 프로 기기 전환·2대 동시 연결 안정성을 개선했습니다.</li>
-        <li><strong>갤러리 AI 편집 4모드 정상화:</strong> AI 지우개·생성형 편집(만들기) 등 4가지 갤러리 AI 기능이 튕김 없이 정상 작동합니다.</li>
-        <li><strong>대기 배터리(Deep Doze)·발열 대폭 최적화:</strong> 불필요 블루투스 기록 및 멈춘 시스템 작업을 정리하고 주사율 복귀 속도를 최적화해 화면 꺼짐 대기 소모를 크게 줄였습니다.</li>
-        <li><strong>펜·키보드·S펜·외부 모니터 통합 설정 &amp; 세컨드 스크린 복구:</strong> <code>[유용한 기능 → S펜/펜]</code> 통합 관리, 외부 모니터 4K 30Hz 고정 탈피(60Hz+ 조절), PC 삼성 세컨드 스크린 직접 연결 복구.</li>
-        <li><strong>홈/독바 연동 1차 &amp; 시스템 안정화:</strong> 홈·하단 독바 아이콘 크기 연동 1차 적용, 게임 부스터 CPU·GPU·메모리 상태 표시 복구, 퍼스널 데이터 인텔리전스 강제 종료 대신 미지원 안내 표시.</li>
-      </ul>
-    </section>
-
-    <section class="sec-block y700" data-scope="y700">
-      <div class="sec-head"><span class="dev-badge">Lenovo Legion Y700 4Gen 전용</span> TB322FC</div>
-      <ul>
-        <li><strong>유튜브 등 영상 일시정지 후 화면 멈춤 해결:</strong> 일시정지 후 재개 시 화면이 멈추던 문제를 고쳤습니다. (카메라 녹화·고화질 재생 정상 유지)</li>
-        <li><strong>삼성 '내 파일' 외장 microSD 카드 표시 복구:</strong> microSD 삽입 시 삼성 내 파일 앱 목록에 즉시 표시됩니다.</li>
-        <li><strong>레노버 게임 패널 바깥 터치로 닫기:</strong> 게임 중 열어 둔 레노버 게임 패널 바깥을 터치하면 바로 닫힙니다.</li>
-      </ul>
-    </section>
-
-    <section class="sec-block yoga" data-scope="yoga">
-      <div class="sec-head"><span class="dev-badge">YogaPad Pro 12.7 전용</span> TB520FU</div>
-      <ul>
-        <li><strong>레노버 Tab Pen Pro 필기 진동·필기 소리·제스처 &amp; 전용 키보드 매핑 기본 내장.</strong></li>
-        <li><strong>대기 배터리 누수 백그라운드 작업 추가 정리:</strong> 화면 꺼짐 대기 중 불필요 깨어남을 추가로 차단했습니다.</li>
-        <li><strong>2026년 8월 보안패치 유지(순정 복원권 보존)</strong> 및 9월 이후 상위 보안패치 기기 사전 경고·차단 적용.</li>
-      </ul>
-    </section>
-
-    <section class="sec-block tool" data-scope="common">
-      <div class="sec-head"><span class="dev-badge">PC 도구</span> OneUI_Prep_Tool v1.2.7</div>
-      <ul>
-        <li>풀롬 압축파일 기본값을 신규 설치용 안전한 <code>초기화(WIPE) · 순정(비루팅)</code>으로 변경. (기존 One UI 9 기기는 도구 실행 시 자동 <code>데이터 유지(NO-WIPE)</code> 선택)</li>
-      </ul>
-    </section>
-
-    <div class="note-box">
-      <strong>빅스비·구글 음성 호출 지원 범위 (v1.3 기준):</strong> 마이크 버튼 및 화면 켜진 상태 "하이 빅스비 / 오케이 구글" 양 기기 정상 작동 · 화면 꺼진 상태 음성 호출은 레노버 순정 하드웨어 절전 한계로 양 기기 미지원.
-    </div>
-  </article>
-
-  <!-- ==================== v1.2 ==================== -->
-  <article class="card" data-ver="v1.2">
-    <div class="ver-head">
-      <h2 class="ver-title">Release v1.2</h2>
-      <span class="date">2026-12-10</span>
-    </div>
-
-    <section class="sec-block common" data-scope="common">
-      <div class="sec-head"><span class="dev-badge">공통</span> 양 기기 공통 변경점</div>
-      <ul>
-        <li><strong>잠금화면 PIN/비밀번호 변경 영구 잠금 해결:</strong> PIN·비밀번호 변경 후 재부팅해도 정상 잠금 해제되도록 치명적 오류를 수정했습니다.</li>
-        <li><strong>삼성 게임 부스터 정상화:</strong> 기기를 정상 인식하고 게임 부스터가 제 기능을 발휘하도록 수정했습니다.</li>
-        <li><strong>모든 앱·게임 복제 지원 (듀얼 메신저 제한 해제):</strong> 메신저뿐 아니라 원하는 일반 앱과 게임도 모두 2개 복제 설치할 수 있습니다.</li>
-        <li><strong>전용 펜 사용 시 주사율 자동 최적화:</strong> 필기 시 120Hz로 부드럽게 유지하고 6초 미사용 시 원래 주사율로 자동 복귀합니다.</li>
-        <li><strong>선명한 화면 고급 화이트밸런스(RGB) 적용 수정</strong> ('자연스러운 화면'은 원본 색감 유지).</li>
-        <li><strong>게임 소리 찢어짐·지지직 개선</strong> · <strong>PC 화면 미러링(<code>scrcpy</code>) 프레임 끊김 개선</strong> · <strong>한국 와이파이 및 6GHz(Wi-Fi 6E) 지원 개선</strong>(Y700 4Gen은 반응 속도·안정성 추가 향상).</li>
-      </ul>
-    </section>
-
-    <section class="sec-block y700" data-scope="y700">
-      <div class="sec-head"><span class="dev-badge">Lenovo Legion Y700 4Gen 전용</span> TB322FC</div>
-      <ul>
-        <li><strong>레노버 성능 모드 정상화:</strong> 레노버 게임 도우미의 성능 모드(터보/균형/절전)가 실제 최대 성능(4.32GHz 등)으로 동작하도록 수정했습니다.</li>
-        <li><strong>레노버 성능 모니터 강제 종료 수정:</strong> 실시간 FPS·온도·CPU 오버레이 실행 시 튕김을 해결했습니다.</li>
-        <li><strong>울트라 와이드(21:9) 화면 깨짐 해결:</strong> 상단바나 시스템 UI 찌그러짐 없이 해당 게임 화면만 깔끔하게 비율이 조절됩니다.</li>
-      </ul>
-    </section>
-
-    <section class="sec-block yoga" data-scope="yoga">
-      <div class="sec-head"><span class="dev-badge">YogaPad Pro 12.7 전용</span> TB520FU</div>
-      <ul>
-        <li><strong>어두운 곳 '오동작 방지' 팝업 반복 노출 해결</strong> (ToF 근접 센서 오동작 차단).</li>
-        <li><strong>삼성 퀵쉐어(Quick Share) 파일 전송 실패 해결.</strong></li>
-        <li><strong>빅스비 음성 먹통 해결 및 마이크 버튼 음성 명령 정상화.</strong></li>
-        <li><strong>전용 키보드 오른쪽 Alt 한/영 전환 적용</strong> · <strong>충전 바이패스(배터리 충·방전 0) 실기기 최종 검증 완료.</strong></li>
-      </ul>
-    </section>
-  </article>
-
-  <!-- ==================== v1.1 ==================== -->
-  <article class="card" data-ver="v1.1">
-    <div class="ver-head">
-      <h2 class="ver-title">Release v1.1</h2>
-      <span class="tag tool">Prep Tool v1.2.6</span>
-      <span class="date">2026-12-09</span>
-    </div>
-
-    <section class="sec-block common" data-scope="common">
-      <div class="sec-head"><span class="dev-badge">공통</span> 양 기기 공통 변경점</div>
-      <ul>
-        <li><strong>PC 연결(MTP 파일 전송) 끊김 및 설정 잠김 해결:</strong> USB 디버깅을 켜지 않은 일반 상태에서도 PC 파일 전송 옵션을 자유롭게 선택할 수 있으며 끊김·재인식 문제를 해결했습니다.</li>
-        <li><strong>충전 바이패스 전면 개선:</strong> 삼성 게임 부스터, 앱별 개별 설정, 레노버 게임 도우미 어디서 켜든 충전기 전력 직접 사용(발열 감소)이 정상 작동합니다.</li>
-        <li><strong>기존 레노버 순정(ZUI) '60% 충전 제한' 자동 해제:</strong> 순정 시절 남아 있던 60% 충전 멈춤 설정을 자동 초기화합니다.</li>
-      </ul>
-    </section>
-
-    <section class="sec-block y700" data-scope="y700">
-      <div class="sec-head"><span class="dev-badge">Lenovo Legion Y700 4Gen 전용</span> TB322FC</div>
-      <ul>
-        <li><strong>레노버 게임 도우미 화면 깨짐 수정:</strong> 메뉴 버튼과 글자가 한쪽으로 쏠리거나 겹치던 UI 오류를 수정했습니다.</li>
-      </ul>
-    </section>
-
-    <section class="sec-block yoga" data-scope="yoga">
-      <div class="sec-head"><span class="dev-badge">YogaPad Pro 12.7 전용</span> TB520FU</div>
-      <ul>
-        <li><strong>전용 펜(<code>AP600U</code>) 및 전용 키보드 한/영 키 초기 지원 추가</strong> <em>(v1.2~v1.3에서 실기기 검증 및 완성).</em></li>
-      </ul>
-    </section>
-
-    <section class="sec-block tool" data-scope="common">
-      <div class="sec-head"><span class="dev-badge">PC 도구</span> OneUI_Prep_Tool v1.2.6</div>
-      <ul>
-        <li><strong>느린 USB 2.0 백업/복원 차단:</strong> 고속 USB 3.0 유선 또는 고속 네트워크(LAN) 전송만 허용하도록 안전장치를 추가했습니다.</li>
-        <li><strong>설치 통신 안정성 개선</strong> 및 불필요 경고 문구(<code>already freed buffer</code>) 숨김 처리.</li>
-      </ul>
-    </section>
-  </article>
-
-  <!-- ==================== v1.0 ==================== -->
-  <article class="card" data-ver="v1.0">
-    <div class="ver-head">
-      <h2 class="ver-title">Release v1.0 (첫 정식 배포)</h2>
-      <span class="tag tool">Prep Tool v1.2.5</span>
-      <span class="date">2026-12-08</span>
-    </div>
-
-    <section class="sec-block common" data-scope="common">
-      <div class="sec-head"><span class="dev-badge">공통</span> 양 기기 공통 기반</div>
-      <ul>
-        <li><strong>부트로더 잠금(Verified Boot Green) · Widevine L1 · SELinux Enforcing 정식 달성:</strong> 삼성 CMS, 갤럭시 스토어, Good Lock 등 Knox 하드웨어 전용(삼성패스·보안폴더)을 제외한 One UI 9 핵심 기능 전체 작동.</li>
-        <li><strong>순정(비루팅)·KernelSU 통합 단일 로컬 OTA 구조</strong> 및 <strong>OneUI_Prep_Tool v1.2.5</strong>(WHQL 9008 드라이버 + 내장 6-LUN EDL 플래셔) 첫 도입.</li>
-        <li><strong>핵심 안정화 및 편의 기능:</strong> 첫 부팅 46초 지연 해결(20초대 고속 부팅) · 안면 인식 잠금 해제 · 순정 ZuiCamera 복구 · RAM Plus 진성 ON/OFF · 적응형 30Hz 유휴 드롭 &amp; 앱별 주사율 · 손날 캡처/노크온/들어서 켜기 · SD카드/OTG · SMB3 파일 공유.</li>
-      </ul>
-    </section>
-
-    <section class="sec-block y700" data-scope="y700">
-      <div class="sec-head"><span class="dev-badge">Lenovo Legion Y700 4Gen 전용</span> TB322FC</div>
-      <ul>
-        <li><code>SM-X840</code> 공식 모델 정합 · 순정 750니트 밝기/자동밝기 곡선 · 전용 하단 독바 RRO · 홀센서 북커버 연동.</li>
-      </ul>
-    </section>
-
-    <section class="sec-block yoga" data-scope="yoga">
-      <div class="sec-head"><span class="dev-badge">YogaPad Pro 12.7 전용</span> TB520FU</div>
-      <ul>
-        <li><code>SM-X940</code> 공식 모델 정합 · <strong>상단 전원버튼 Goodix 측면 지문인식 완전 활성화</strong> · 순정 650니트 144Hz 밝기/자동밝기 곡선 · 내수(PRC)/글로벌(ROW) 듀얼 리전 지원.</li>
-      </ul>
-    </section>
-  </article>
-
-  <section class="info-card">
-    <h3>이용 안내 &amp; 유의사항</h3>
-    <ul>
-      <li><strong>설치 방법:</strong> 풀펌웨어 동봉 <code>사용방법_필독.txt</code>를 먼저 꼭 읽어주세요. 작업 전 중요 데이터 백업은 필수이며, 모든 설치·사용은 본인 책임 하에 진행합니다.</li>
-      <li><strong>지원 범위:</strong> 갤럭시 스토어, Good Lock, DeX, 세컨드 스크린 등 삼성 Knox 하드웨어 전용(삼성패스·보안폴더·비공개 폴더)을 제외한 One UI 핵심 기능이 정상 작동합니다.</li>
-      <li><strong>PC 세컨드 스크린 터치 팁:</strong> 윈도우 <code>Win+K</code> 연결 화면에서 <em>'이 디바이스에서 마우스, 키보드, 터치 및 펜 입력 허용'</em> 체크박스를 켜 주세요.</li>
-    </ul>
-  </section>
+  <section class="info-card" id="info-card"></section>
 
   <footer>
     One UI 9.0 Lenovo Tablet Porting Project<br>
@@ -471,56 +256,561 @@
     <a href="https://github.com/miner7222/DynoBox" target="_blank" rel="noopener">DynoBox (Apache-2.0)</a> ·
     <a href="https://github.com/corrupt3904/lapiSwitch" target="_blank" rel="noopener">lapiSwitch (GPL-3.0)</a> ·
     <a href="https://github.com/lenovo-sm8650/android_device_lenovo_TB520FU-twrp" target="_blank" rel="noopener">TWRP (lenovo-sm8650)</a> ·
-    <a href="https://github.com/lenovo-sm8650/android_hardware_lenovo" target="_blank" rel="noopener">android_hardware_lenovo (Apache-2.0)</a>
+    <a href="https://github.com/lenovo-sm8650/android_hardware_lenovo" target="_blank" rel="noopener">android_hardware_lenovo (Apache-2.0)</a> ·
+    <a href="https://github.com/lenovo-sm8650/android_device_lenovo_TB520FU" target="_blank" rel="noopener">android_device_lenovo_TB520FU (Apache-2.0)</a>
   </footer>
 </div>
 
 <script>
-  let curVer = 'all';
-  let curDev = 'all';
+const UI = {
+  ko: {
+    pageTitle: 'One UI 9.0 Lenovo 포팅 패치내역 (v1.0 ~ v1.5)',
+    title: 'One UI 9.0 (Android 17) 포팅 패치내역',
+    sub: '부트로더 잠금 (Verified Boot Green) · Widevine L1 · 순정(비루팅)/KernelSU 통합 로컬 OTA 지원',
+    legCommon: '양 기기 공통',
+    lblVer: '버전',
+    lblDev: '기기',
+    allVer: '전체 보기',
+    v15Tab: 'v1.5 (최신)',
+    allDev: '전체 기기',
+    expandAll: '모두 펼치기',
+    collapseAll: '모두 접기',
+    latest: '최신',
+    secBadge: {
+      common: ['공통', '양 기기 공통 변경점'],
+      y700: ['Lenovo Legion Y700 4Gen 전용', 'TB322FC'],
+      yoga: ['YogaPad Pro 12.7 전용', 'TB520FU'],
+      tool: ['PC 도구', 'OneUI_Prep_Tool'],
+    },
+    infoTitle: '이용 안내 & 유의사항',
+    infoItems: [
+      '<strong>설치 방법:</strong> 풀펌웨어 동봉 <code>사용방법_필독.txt</code>를 먼저 꼭 읽어주세요. 작업 전 중요 데이터 백업은 필수이며, 모든 설치·사용은 본인 책임 하에 진행합니다.',
+      '<strong>지원 범위:</strong> 갤럭시 스토어, Good Lock, DeX, 세컨드 스크린 등 삼성 Knox 하드웨어 전용(삼성패스·보안폴더·비공개 폴더)을 제외한 One UI 핵심 기능이 정상 작동합니다.',
+      '<strong>PC 세컨드 스크린 터치 팁:</strong> 윈도우 <code>Win+K</code> 연결 화면에서 <em>\'이 디바이스에서 마우스, 키보드, 터치 및 펜 입력 허용\'</em> 체크박스를 켜 주세요.'
+    ]
+  },
+  en: {
+    pageTitle: 'One UI 9.0 Lenovo Port Changelog (v1.0 ~ v1.5)',
+    title: 'One UI 9.0 (Android 17) Port Changelog',
+    sub: 'Locked Bootloader (Verified Boot Green) · Widevine L1 · Unified Local OTA (Stock & KernelSU)',
+    legCommon: 'Common (Both Devices)',
+    lblVer: 'Ver',
+    lblDev: 'Device',
+    allVer: 'All',
+    v15Tab: 'v1.5 (Latest)',
+    allDev: 'All Devices',
+    expandAll: 'Expand All',
+    collapseAll: 'Collapse All',
+    latest: 'Latest',
+    secBadge: {
+      common: ['Common', 'Changes for Both Devices'],
+      y700: ['Lenovo Legion Y700 4Gen Only', 'TB322FC'],
+      yoga: ['YogaPad Pro 12.7 Only', 'TB520FU'],
+      tool: ['PC Tool', 'OneUI_Prep_Tool'],
+    },
+    infoTitle: 'Usage Notes & Disclaimer',
+    infoItems: [
+      '<strong>Installation:</strong> Please read the bundled installation guide (<code>사용방법_필독.txt</code>) before flashing. Always back up important data first; install and use at your own risk.',
+      '<strong>Feature Coverage:</strong> Core One UI features (Galaxy Store, Good Lock, DeX, Second Screen, etc.) work normally, excluding hardware-Knox-dependent features (Samsung Pass, Secure Folder, Private Album).',
+      '<strong>Windows Second Screen Touch Tip:</strong> On your PC (<code>Win+K</code> cast menu), enable <em>"Allow mouse, keyboard, touch, and pen input from this device"</em>.'
+    ]
+  }
+};
 
-  const verBtns = document.querySelectorAll('#ver-tabs .pill');
-  const devBtns = document.querySelectorAll('#dev-tabs .pill');
-  const cards = document.querySelectorAll('.card');
+const RELEASES = [
+  {
+    ver: 'v1.5', latest: true, tool: 'Prep Tool v1.3.1', date: '2026-12-16',
+    title: { ko: 'Release v1.5', en: 'Release v1.5' },
+    summary: {
+      ko: '로컬 OTA 무한부팅 근본 해결 · 북커버 순정 메뉴 일원화 · 고정모드 앱별 주사율 · 홈/독바 확대 · 요가패드 롤백 0 자동 초기화 · AP602U 개선',
+      en: 'Root-cause fix for Local OTA bootloop · Native Folio Cover settings · Per-app refresh rate in Fixed mode · Larger Home/Dock icons · YogaPad rollback-0 reset · AP602U improvements'
+    },
+    sections: [
+      {
+        scope: 'common',
+        items: {
+          ko: [
+            '<strong>로컬 OTA 무한 재부팅·비행기모드 먹통 3단계 근본 해결:</strong> 재부팅 전 앱 사전 최적화(Pre-reboot Dexopt), 안전 체크포인트, 삼성 복구모드 오작동 차단을 적용했습니다. 강제 전원 끄기 없이 \'지금 다시 시작\' 1회로 약 20초 만에 데이터·앱 그대로 정상 부팅됩니다.',
+            '<strong>북커버(폴리오 커버) 삼성 순정 메뉴 일원화:</strong> 펜 설정 내 중복 \'폴리오 커버\'를 제거하고 삼성 정품과 동일하게 <code>[설정 → 유용한 기능 → 액세서리]</code>의 \'화면을 자동으로 켜고 끄기\'·\'자동 잠금해제\'에 직접 연동했습니다. (OFF 시 센서 즉시 해제, 비보안 스와이프 잠금만 자동 해제)',
+            '<strong>주사율 고정모드 앱별 설정 지원 & 최적화모드 전환 개선:</strong> 고정모드(예: 120Hz)에서도 앱별 주사율(예: 60Hz)이 정확히 적용·복귀되며, 최적화모드의 홈↔앱 전환 끊김을 완화하면서도 터치 종료 직후 절전 하강(120→60→30Hz)을 유지합니다. 유휴 폴링 제거로 10분+ 딥슬립 소모 <code>0 mAh</code>·CPU <code>0.0~0.1%</code> 확인. <em>(모바일 게임 팁: 최적화모드 유지 + 앱별 재생률에서 해당 게임만 120Hz 지정 권장)</em>',
+            '<strong>기본 홈·하단 독바 아이콘 확대 & 가로모드/Home Up 1:1 동기화:</strong> 기본 아이콘 크기를 약 14~15% 키우고 가로 모드 독바 미적용 버그를 수정했습니다. Good Lock Home Up 조절 시 세로·가로 모두 독바가 잘림 없이 1:1로 따라옵니다.',
+            '<strong>블루투스 오디오 호환성 영구 유지:</strong> v1.4의 게임 오디오 무음·지지직 방지 및 AAC/LDAC 패치가 v1.5 및 향후 모든 업데이트에서 자동 유지됩니다.'
+          ],
+          en: [
+            '<strong>3-Layer Root-Cause Fix for Local OTA Bootloops & Airplane-Mode Freeze:</strong> Added Pre-reboot Dexopt (<code>otapreopt_script</code>), storage checkpointing, and neutralization of false Samsung RescueParty triggers. A single normal "Restart now" boots cleanly in ~20 seconds with all apps and data intact.',
+            '<strong>Unified Native Samsung Folio Cover Settings:</strong> Removed the duplicate "Folio Cover" toggle from Pen settings and wired the Hall sensor directly to Samsung\'s native <code>[Settings → Advanced features → Accessories]</code> ("Auto screen on and off" & "Auto unlock" for non-secure swipe lock). Disables the sensor immediately when turned off.',
+            '<strong>Per-App Refresh Rate in Fixed Mode & Smoother Adaptive Transitions:</strong> Fixed-mode refresh rate (e.g., 120Hz) now honors per-app limits (e.g., 60Hz) and restores automatically on exit. Tuned Adaptive touch timer to eliminate home↔app transition stutter while preserving fast idle drop (120→60→30Hz) and <code>0 mAh</code> 10-min deep sleep drain. <em>(Gaming tip: stay on Adaptive and pin specific games to 120Hz via Per-App Refresh Rate.)</em>',
+            '<strong>Larger Default Home & Dock Icons + Landscape/Home Up 1:1 Sync:</strong> Increased default tablet icon scale by ~14–15%, fixed the landscape hotseat skip bug, and synced Home & Dock sizes 1:1 with Good Lock Home Up in both orientations without clipping.',
+            '<strong>Future-Proof Bluetooth Audio Compatibility:</strong> Generalized the v1.4 BT audio policy so AAC/LDAC and game audio fixes automatically persist across v1.5 and all future releases.'
+          ]
+        }
+      },
+      {
+        scope: 'yoga',
+        items: {
+          ko: [
+            '<strong>OneUI_Prep_Tool v1.3.1 — 픽셀OS(11월) 등 고보안패치 롤백 인덱스 0 자동 초기화:</strong> <code>lapiSwitch</code>(GPLv3) 기술을 안전하게 통합했습니다. 부트로더 잠금 상태에서 상위 보안패치 롬이 감지되면 자동 안내·활성화되며, 버튼 한 번으로 롤백 0 초기화 → 순정 리커버리 원복 → One UI 9(8월) 연속 설치까지 진행합니다. (공식 OTA 정상 수신 · 순정 8월 복원권 유지 · NO-WIPE 호환 · 언락 기기 자동 차단)',
+            '<strong>비공식 펜 AP602U (Tab Pen Pro 2) 진동 & 엄지 더블클릭 대폭 개선:</strong> PixelOS 최신 코드와 대조해 BLE GATT 타임아웃 끊김 방지, 필기 진동 활성화, 펜촉 터치 직전 진동 꺼짐 수정 및 엄지 버튼 더블클릭 호환성을 보강했습니다. <em>(공식 전용 펜: AP600U / 후면 테일 버튼은 순정·PixelOS 모두 미지원)</em>'
+          ],
+          en: [
+            '<strong>OneUI_Prep_Tool v1.3.1 — Automatic RPMB Rollback Index 0 Reset (from PixelOS / Newer SPL):</strong> Integrated <code>lapiSwitch</code> (GPLv3) safely for locked devices. Automatically detects higher-SPL ROMs (e.g., Nov PixelOS / newer ZUI), resets RPMB rollback index to 0, restores stock recovery, and chains directly into One UI 9 (Aug SPL track) — keeping official OTA compatibility, stock Aug rollback safety, and NO-WIPE support. (Unlocked bootloaders are rejected for safety.)',
+            '<strong>Unofficial AP602U (Tab Pen Pro 2) Haptics & Double-Tap Improvements:</strong> Aligned BLE GATT timeout handling, haptic switch activation, hover-exit distance guard, and thumb double-tap with latest PixelOS <code>lenovo-sm8650</code> code. <em>(Official pen is AP600U; rear tail button is unsupported on both stock and PixelOS.)</em>'
+          ]
+        }
+      },
+      {
+        scope: 'tool',
+        labelSuffix: 'v1.3.1',
+        items: {
+          ko: [
+            '<strong>One UI 홈 화면 배열·퀵패널 구성·주요 시스템 설정 백업/복원 보강</strong> 및 오픈소스 전체 소스·GPLv3 라이선스 동봉. (롤백 초기화가 불필요한 기기 및 Y700 4Gen에서는 자동 비활성화)'
+          ],
+          en: [
+            '<strong>Enhanced One UI Home layout, Quick Panel, and system settings backup/restore</strong>, bundled with full source code and GPLv3 / third-party notices. (Rollback-0 option is automatically disabled when not needed or on Y700 4Gen.)'
+          ]
+        }
+      }
+    ],
+    note: {
+      ko: '<strong>v1.5 업데이트 & 참고:</strong><ul><li><strong>로컬 OTA (v1.4 → v1.5):</strong> Y700 4Gen 약 69MB / YogaPad Pro 12.7(PRC·ROW 통합) 약 55MB · 순정/KSU 공용. (v1.0~v1.3은 v1.4 OTA 경유 또는 풀롬 NO-WIPE)</li><li><strong>미지원 확정:</strong> 비공개 폴더/갤러리 비공개 앨범(Knox 하드웨어 의존), 삼성 듀얼 오디오(SW 출력 모듈 부재 — 일반 BT 안정성 보호).</li><li><strong>Play Integrity:</strong> 우회 모듈 미내장 원칙. 필요 시 루팅 후 <a href="https://gall.dcinside.com/mgallery/board/view/?id=andtabcus&no=26488" target="_blank" rel="noopener">주딱 가이드 글</a> 참고.</li></ul>',
+      en: '<strong>v1.5 Update & Notes:</strong><ul><li><strong>Local Delta OTA (v1.4 → v1.5):</strong> Y700 4Gen ~69 MB / YogaPad Pro 12.7 (Unified PRC+ROW) ~55 MB · Works on both Stock & KernelSU.</li><li><strong>Confirmed Unsupported:</strong> Private Album/Folder (Samsung Knox hardware dependency) and Samsung Dual Audio (no SW multi-A2DP module; excluded to protect BT audio stability).</li><li><strong>Play Integrity:</strong> Bypass modules are intentionally not pre-bundled. Rooted users may apply them manually (<a href="https://gall.dcinside.com/mgallery/board/view/?id=andtabcus&no=26488" target="_blank" rel="noopener">community guide</a>).</li></ul>'
+    }
+  },
+  {
+    ver: 'v1.4', latest: false, tool: '', date: '2026-12-15',
+    title: { ko: 'Release v1.4', en: 'Release v1.4' },
+    summary: {
+      ko: '블루투스 게임 오디오·AAC/LDAC 전면 해결 · Dolby Atmos 복구 · 외장 모니터/DeX 터치패드 정상화 · 게임 부스터 FPS · 요가패드 통합 OTA',
+      en: 'BT game audio & AAC/LDAC fix · Dolby Atmos restored · External monitor & DeX touchpad fixed · Game Booster FPS · Unified YogaPad OTA'
+    },
+    sections: [
+      {
+        scope: 'common',
+        items: {
+          ko: [
+            '<strong>블루투스 이어폰 게임 소리 먹통·지지직·무음 전면 해결 & AAC/LDAC 복구:</strong> 음악·영상 후 게임 진입 시 무음 및 홈 복귀 먹통, 게임 중 볼륨 조절 지지직거림을 해결하고 AAC·LDAC를 복구했습니다. (에어팟·버즈2/3/4 프로·샥즈 정상 출력 / 충돌 원인 삼성 SSC·UHQ 비활성화)',
+            '<strong>Dolby Atmos (돌비 애트모스) 정상 복구:</strong> Apple Music 등 지원 앱에서 Dolby Atmos 공간 음향이 정상 인식·재생됩니다.',
+            '<strong>외장 모니터(USB-C DP) 화면 잘림 해결 & 메뉴 재배치:</strong> 4K 30Hz 고정 및 FHD 1/4 축소 잘림을 해결해 <strong>4K 60Hz / QHD·FHD 120Hz</strong> 실제 출력을 지원하며, <code>[외부 디스플레이]</code> 메뉴를 <code>[디스플레이]</code>·<code>[유용한 기능]</code>으로 옮겼습니다. <em>(4K 60Hz 복귀 시 화면이 안 나오면 \'유지\' 후 케이블 1회 재연결)</em>',
+            '<strong>삼성 DeX 터치패드 커서 완전 복구:</strong> DeX 확장 모드 \'태블릿을 터치패드로 사용하기\'에서 손가락·펜 커서가 정상 동작합니다.',
+            '<strong>선명한 화면 고급 설정 색상 튐 해결:</strong> 색온도·RGB 조절 시 노란색↔하얀색 튐을 잡고 \'편안하게 화면 보기\'를 부드럽게 개선했습니다.',
+            '<strong>편의 기능 보강:</strong> 삼성 게임 부스터 <strong>실시간 FPS 표시 복구</strong> · 레노버 게임 보기(종횡비) 여백 <strong>순수 검정색</strong> 변경 · Play 스토어 \'디바이스 케어\' 업데이트 불가 항목 루팅 없이 숨김 · 화면 자동 꺼짐 <strong>\'30분\'·\'사용 안 함(무제한)\'</strong> 추가.'
+          ],
+          en: [
+            '<strong>Bluetooth Game Audio Silence/Crackling Fixed & AAC/LDAC Restored:</strong> Resolved silent/frozen BT audio when switching from media into games and crackling during volume changes. Restored AAC and LDAC codecs across AirPods, Galaxy Buds 2/3/4 Pro, and Shokz (disabled conflicting Samsung SSC/UHQ).',
+            '<strong>Dolby Atmos Restored:</strong> Spatial audio (<code>audio/eac3-joc</code>) is now properly recognized and played in Apple Music and other supported apps.',
+            '<strong>External Monitor (USB-C DP) Scaling Fix & Menu Placement:</strong> Fixed 4K 30Hz lock and 1/4-corner FHD crop to deliver real <strong>4K 60Hz / QHD & FHD 120Hz</strong> output; moved External Display settings into Display & Advanced Features. <em>(If switching back up to 4K 60Hz blanks out, tap Keep and replug USB-C once.)</em>',
+            '<strong>Samsung DeX Touchpad Cursor Restored:</strong> Fixed unresponsive touch/stylus cursor when using "Use tablet as touchpad" in extended DeX mode.',
+            '<strong>Vivid Mode Advanced Color Flicker Fixed:</strong> Resolved yellow↔white color jumping when adjusting color temperature/RGB sliders and smoothed Eye Comfort Shield.',
+            '<strong>Quality-of-Life Additions:</strong> Restored live FPS readout in Samsung Game Booster · Changed Lenovo Game View letterboxing from gray to pure black · Hid blocked Samsung Device Care entry in Play Store without root · Added <strong>30 min</strong> and <strong>Never</strong> screen timeout options.'
+          ]
+        }
+      },
+      {
+        scope: 'yoga',
+        items: {
+          ko: [
+            '<strong>PRC/ROW 단일 통합 Delta OTA 구조 도입:</strong> v1.2→v1.3 업데이트 설치 루프를 완전 해결하고, 내수(PRC)·글로벌(ROW) 구분 없이 통합 파일 1개로 안전 업데이트 및 정확한 오류 안내를 지원합니다.',
+            '<strong>펜 충전 팝업 무한 깜빡임 수정 & 펜 호환성 개선:</strong> 무선 충전 시 "충전 중 xx%" 팝업 1초 반복 깜빡임을 수정하고, 비공식 펜 <code>AP602U</code> 모델명 구분·1차 진동 피드백을 보강했습니다. <em>(공식 펜: YogaPad Pro = AP600U / Y700 4Gen = AP500U·AP501U)</em>'
+          ],
+          en: [
+            '<strong>Unified PRC/ROW Delta OTA:</strong> Eliminated the v1.2→v1.3 OTA loop; a single unified Delta OTA zip now updates both PRC and ROW devices with clear error reporting.',
+            '<strong>Fixed Stylus Charging Popup Flicker & Pen Support:</strong> Stopped the 1-second blinking "Charging xx%" popup when attached magnetically and added initial <code>AP602U</code> identification/haptic support. <em>(Official pens: YogaPad Pro = AP600U, Y700 4Gen = AP500U/AP501U.)</em>'
+          ]
+        }
+      }
+    ]
+  },
+  {
+    ver: 'v1.3', latest: false, tool: 'Prep Tool v1.2.7', date: '2026-12-14',
+    title: { ko: 'Release v1.3', en: 'Release v1.3' },
+    summary: {
+      ko: 'Zero-LSPosed 전 기능 네이티브 내장 · 갤러리 AI · 대기 배터리(Deep Doze) 대폭 최적화 · 펜/S펜/외부 모니터 통합 · 세컨드 스크린',
+      en: 'Zero-LSPosed native integration · Gallery AI restored · Major Deep Doze battery optimization · Unified Pen/S-Pen/Display settings · Second Screen'
+    },
+    sections: [
+      {
+        scope: 'common',
+        items: {
+          ko: [
+            '<strong>Zero-LSPosed 전 기능 네이티브 내장:</strong> 모든 패치·설정을 롬 자체에 내장해 비루팅 순정 사용자도 별도 모듈 없이 100% 동일하게 사용할 수 있습니다.',
+            '<strong>클린 설치(초기화) 후 USB 파일 전송·디버깅 오류 수정:</strong> 첫 부팅부터 MTP 파일 전송 및 알림이 바로 뜨며, 충전만 모드에서도 USB 디버깅을 켜면 재부팅 없이 즉시 연결됩니다.',
+            '<strong>블루투스 음향·LDAC·멀티포인트 개선:</strong> 무음·갑작스러운 볼륨 튐·LDAC 연결 및 버즈4 프로 기기 전환·2대 동시 연결 안정성을 개선했습니다.',
+            '<strong>갤러리 AI 편집 4모드 정상화:</strong> AI 지우개·생성형 편집(만들기) 등 4가지 갤러리 AI 기능이 튕김 없이 정상 작동합니다.',
+            '<strong>대기 배터리(Deep Doze)·발열 대폭 최적화:</strong> 불필요 블루투스 기록 및 멈춘 시스템 작업을 정리하고 주사율 복귀 속도를 최적화해 화면 꺼짐 대기 소모를 크게 줄였습니다.',
+            '<strong>펜·키보드·S펜·외부 모니터 통합 설정 & 세컨드 스크린 복구:</strong> <code>[유용한 기능 → S펜/펜]</code> 통합 관리, 외부 모니터 4K 30Hz 고정 탈피(60Hz+ 조절), PC 삼성 세컨드 스크린 직접 연결 복구.',
+            '<strong>홈/독바 연동 1차 & 시스템 안정화:</strong> 홈·하단 독바 아이콘 크기 연동 1차 적용, 게임 부스터 CPU·GPU·메모리 상태 표시 복구, 퍼스널 데이터 인텔리전스 강제 종료 대신 미지원 안내 표시.'
+          ],
+          en: [
+            '<strong>Zero-LSPosed Native Integration:</strong> Built all patches and features directly into the ROM so unrooted stock users get 100% identical functionality with zero extra modules.',
+            '<strong>Clean-Flash USB MTP & Debugging Fix:</strong> MTP file transfer and USB notification now work out-of-the-box on first boot, and enabling USB Debugging in Charge-only mode connects immediately without reboot.',
+            '<strong>Bluetooth Audio, LDAC & Multipoint Improvements:</strong> Improved volume spikes, LDAC stability, and Galaxy Buds 4 Pro switching / dual-device multipoint.',
+            '<strong>Gallery AI (All 4 Modes) Restored:</strong> Object Eraser, Generative Edit, and all 4 Samsung Gallery AI editing modes now run without crashing.',
+            '<strong>Deep Doze Standby Battery & Thermal Optimization:</strong> Disabled stray BT snoop logging and broken background daemons and tuned refresh drop for rapid Deep Doze entry.',
+            '<strong>Unified Pen/Keyboard/S-Pen/External Display Settings & Second Screen:</strong> Combined Lenovo hardware & Samsung S-Pen menus, unlocked 60Hz+ external display selection, and fixed Windows Samsung Second Screen direct pairing.',
+            '<strong>Initial Home/Dock Size Sync & Stability:</strong> Added first-gen Home/Dock icon matching, restored Game Booster CPU/GPU/RAM telemetry, and replaced Personal Data Intelligence crashes with a clean notice.'
+          ]
+        }
+      },
+      {
+        scope: 'y700',
+        items: {
+          ko: [
+            '<strong>유튜브 등 영상 일시정지 후 화면 멈춤 해결:</strong> 일시정지 후 재개 시 화면이 멈추던 문제를 고쳤습니다. (카메라 녹화·고화질 재생 정상 유지)',
+            '<strong>삼성 \'내 파일\' 외장 microSD 카드 표시 복구:</strong> microSD 삽입 시 삼성 내 파일 앱 목록에 즉시 표시됩니다.',
+            '<strong>레노버 게임 패널 바깥 터치로 닫기:</strong> 게임 중 열어 둔 레노버 게임 패널 바깥을 터치하면 바로 닫힙니다.'
+          ],
+          en: [
+            '<strong>Fixed YouTube/Video Freeze After Pause-Resume:</strong> Resolved frame freeze when resuming paused playback while keeping camera recording and high-res playback intact.',
+            '<strong>Restored microSD Card Visibility in Samsung My Files.</strong>',
+            '<strong>Tap-Outside to Dismiss Lenovo Game Panel:</strong> Touching outside the Lenovo Game Panel during gameplay now closes it immediately.'
+          ]
+        }
+      },
+      {
+        scope: 'yoga',
+        items: {
+          ko: [
+            '<strong>레노버 Tab Pen Pro 필기 진동·필기 소리·제스처 & 전용 키보드 매핑 기본 내장.</strong>',
+            '<strong>대기 배터리 누수 백그라운드 작업 추가 정리:</strong> 화면 꺼짐 대기 중 불필요 깨어남을 추가로 차단했습니다.',
+            '<strong>2026년 8월 보안패치 유지(순정 복원권 보존)</strong> 및 9월 이후 상위 보안패치 기기 사전 경고·차단 적용.'
+          ],
+          en: [
+            '<strong>Built-in Lenovo Tab Pen Pro Haptics, Writing Sound, Gestures & Keyboard Mapping.</strong>',
+            '<strong>Additional Idle Drain Daemon Cleanup:</strong> Eliminated extra background wakeups during standby.',
+            '<strong>Preserved Aug 2026 Security Patch Track</strong> to keep stock ROW rollback possible, with pre-flash warning/block for Sep+ SPL devices.'
+          ]
+        }
+      },
+      {
+        scope: 'tool',
+        labelSuffix: 'v1.2.7',
+        items: {
+          ko: [
+            '풀롬 압축파일 기본값을 신규 설치용 안전한 <code>초기화(WIPE) · 순정(비루팅)</code>으로 변경. (기존 One UI 9 기기는 도구 실행 시 자동 <code>데이터 유지(NO-WIPE)</code> 선택)'
+          ],
+          en: [
+            'Changed full-ROM archive defaults to safe <code>WIPE · Stock</code> for first-time installs (existing One UI 9 devices automatically select <code>NO-WIPE</code> in the tool).'
+          ]
+        }
+      }
+    ],
+    note: {
+      ko: '<strong>빅스비·구글 음성 호출 지원 범위 (v1.3 기준):</strong> 마이크 버튼 및 화면 켜진 상태 "하이 빅스비 / 오케이 구글" 양 기기 정상 작동 · 화면 꺼진 상태 음성 호출은 레노버 순정 하드웨어 절전 한계로 양 기기 미지원.',
+      en: '<strong>Bixby / Google Voice Wakeup Support:</strong> Mic button and screen-on "Hi Bixby / Hey Google" work on both tablets. Screen-off wake-word is unsupported due to Lenovo hardware power-saving design.'
+    }
+  },
+  {
+    ver: 'v1.2', latest: false, tool: '', date: '2026-12-10',
+    title: { ko: 'Release v1.2', en: 'Release v1.2' },
+    summary: {
+      ko: 'PIN 변경 영구 잠금 해결 · 삼성/레노버 게임 부스터 정상화 · 듀얼 메신저 전체 앱 해제 · 펜 120Hz · RGB 화이트밸런스 · Wi-Fi 6E',
+      en: 'PIN change lockout fix · Samsung/Lenovo Game Booster · Dual Messenger for all apps · Pen 120Hz · RGB white balance · Wi-Fi 6E'
+    },
+    sections: [
+      {
+        scope: 'common',
+        items: {
+          ko: [
+            '<strong>잠금화면 PIN/비밀번호 변경 영구 잠금 해결:</strong> PIN·비밀번호 변경 후 재부팅해도 정상 잠금 해제되도록 치명적 오류를 수정했습니다.',
+            '<strong>삼성 게임 부스터 정상화:</strong> 기기를 정상 인식하고 게임 부스터가 제 기능을 발휘하도록 수정했습니다.',
+            '<strong>모든 앱·게임 복제 지원 (듀얼 메신저 제한 해제):</strong> 메신저뿐 아니라 원하는 일반 앱과 게임도 모두 2개 복제 설치할 수 있습니다.',
+            '<strong>전용 펜 사용 시 주사율 자동 최적화:</strong> 필기 시 120Hz로 부드럽게 유지하고 6초 미사용 시 원래 주사율로 자동 복귀합니다.',
+            '<strong>선명한 화면 고급 화이트밸런스(RGB) 적용 수정</strong> (\'자연스러운 화면\'은 원본 색감 유지).',
+            '<strong>게임 소리 찢어짐·지지직 개선</strong> · <strong>PC 화면 미러링(<code>scrcpy</code>) 프레임 끊김 개선</strong> · <strong>한국 와이파이 및 6GHz(Wi-Fi 6E) 지원 개선</strong>(Y700 4Gen은 반응 속도·안정성 추가 향상).'
+          ],
+          en: [
+            '<strong>Fixed Critical Lockscreen PIN/Password Change Lockout:</strong> Changing PIN/password now unlocks cleanly even after reboot.',
+            '<strong>Samsung Game Booster Restored:</strong> Proper device recognition and Game Booster shortcut bar operation.',
+            '<strong>Dual Messenger Unlocked for All Apps & Games:</strong> Clone any app or game (persists across reboots).',
+            '<strong>Automatic 120Hz Pen Refresh Rate:</strong> Smooth 120Hz while writing with stylus, reverting automatically after 6 seconds idle.',
+            '<strong>Vivid Mode RGB White Balance Fixed</strong> (Natural mode preserves original calibration).',
+            '<strong>Audio & Connectivity Polish:</strong> Reduced game audio distortion, improved <code>scrcpy</code> frame pacing, and improved KR / 6GHz (Wi-Fi 6E) support.'
+          ]
+        }
+      },
+      {
+        scope: 'y700',
+        items: {
+          ko: [
+            '<strong>레노버 성능 모드 정상화:</strong> 레노버 게임 도우미의 성능 모드(터보/균형/절전)가 실제 최대 성능(4.32GHz 등)으로 동작하도록 수정했습니다.',
+            '<strong>레노버 성능 모니터 강제 종료 수정:</strong> 실시간 FPS·온도·CPU 오버레이 실행 시 튕김을 해결했습니다.',
+            '<strong>울트라 와이드(21:9) 화면 깨짐 해결:</strong> 상단바나 시스템 UI 찌그러짐 없이 해당 게임 화면만 깔끔하게 비율이 조절됩니다.'
+          ],
+          en: [
+            '<strong>Lenovo Performance Modes Functional:</strong> Turbo / Balance / Power-saving modes in Lenovo Game Assistant now apply real CPU/GPU performance profiles (up to 4.32 GHz).',
+            '<strong>Fixed Lenovo Performance Monitor Crash:</strong> Live FPS/Temp/CPU HUD overlay now launches cleanly.',
+            '<strong>Fixed 21:9 Ultrawide Distortion:</strong> Adjusts game aspect ratio cleanly without squashing the status bar or system UI.'
+          ]
+        }
+      },
+      {
+        scope: 'yoga',
+        items: {
+          ko: [
+            '<strong>어두운 곳 \'오동작 방지\' 팝업 반복 노출 해결</strong> (ToF 근접 센서 오동작 차단).',
+            '<strong>삼성 퀵쉐어(Quick Share) 파일 전송 실패 해결.</strong>',
+            '<strong>빅스비 음성 먹통 해결 및 마이크 버튼 음성 명령 정상화.</strong>',
+            '<strong>전용 키보드 오른쪽 Alt 한/영 전환 적용</strong> · <strong>충전 바이패스(배터리 충·방전 0) 실기기 최종 검증 완료.</strong>'
+          ],
+          en: [
+            '<strong>Fixed False Accidental-Touch Popups in Low Light</strong> (ToF sensor guard).',
+            '<strong>Fixed Samsung Quick Share Transfer Failures.</strong>',
+            '<strong>Fixed Bixby Audio Freeze & Restored Mic-Button Voice Commands.</strong>',
+            '<strong>Right-Alt Korean/English Toggle on Lenovo Keyboard</strong> & <strong>Hardware-Verified Bypass Charging (0 battery draw).</strong>'
+          ]
+        }
+      }
+    ]
+  },
+  {
+    ver: 'v1.1', latest: false, tool: 'Prep Tool v1.2.6', date: '2026-12-09',
+    title: { ko: 'Release v1.1', en: 'Release v1.1' },
+    summary: {
+      ko: 'USB 디버깅 OFF MTP 연결 해결 · 충전 바이패스 전면 개선 · ZUI 60% 충전 제한 자동 해제 · Prep Tool v1.2.6',
+      en: 'MTP without USB Debugging · Bypass charging overhaul · Auto-clear ZUI 60% charge cap · Prep Tool v1.2.6'
+    },
+    sections: [
+      {
+        scope: 'common',
+        items: {
+          ko: [
+            '<strong>PC 연결(MTP 파일 전송) 끊김 및 설정 잠김 해결:</strong> USB 디버깅을 켜지 않은 일반 상태에서도 PC 파일 전송 옵션을 자유롭게 선택할 수 있으며 끊김·재인식 문제를 해결했습니다.',
+            '<strong>충전 바이패스 전면 개선:</strong> 삼성 게임 부스터, 앱별 개별 설정, 레노버 게임 도우미 어디서 켜든 충전기 전력 직접 사용(발열 감소)이 정상 작동합니다.',
+            '<strong>기존 레노버 순정(ZUI) \'60% 충전 제한\' 자동 해제:</strong> 순정 시절 남아 있던 60% 충전 멈춤 설정을 자동 초기화합니다.'
+          ],
+          en: [
+            '<strong>Fixed PC USB MTP Disconnects & Locked Selector:</strong> File Transfer (MTP) works smoothly and reliably even with USB Debugging turned OFF.',
+            '<strong>Bypass Charging Overhaul:</strong> Direct AC power bypass works cleanly whether toggled from Samsung Game Booster, per-app settings, or Lenovo Game Assistant.',
+            '<strong>Auto-Reset Legacy ZUI 60% Charge Limit:</strong> Automatically clears leftover ZUI 60% battery protection caps.'
+          ]
+        }
+      },
+      {
+        scope: 'y700',
+        items: {
+          ko: [
+            '<strong>레노버 게임 도우미 화면 깨짐 수정:</strong> 메뉴 버튼과 글자가 한쪽으로 쏠리거나 겹치던 UI 오류를 수정했습니다.'
+          ],
+          en: [
+            '<strong>Fixed Lenovo Game Assistant UI Misalignment:</strong> Resolved skewed and overlapping buttons/text.'
+          ]
+        }
+      },
+      {
+        scope: 'yoga',
+        items: {
+          ko: [
+            '<strong>전용 펜(<code>AP600U</code>) 및 전용 키보드 한/영 키 초기 지원 추가</strong> <em>(v1.2~v1.3에서 실기기 검증 및 완성).</em>'
+          ],
+          en: [
+            '<strong>Initial <code>AP600U</code> Stylus & Keyboard Language-Key Support</strong> <em>(hardware-verified and completed in v1.2–v1.3).</em>'
+          ]
+        }
+      },
+      {
+        scope: 'tool',
+        labelSuffix: 'v1.2.6',
+        items: {
+          ko: [
+            '<strong>느린 USB 2.0 백업/복원 차단:</strong> 고속 USB 3.0 유선 또는 고속 네트워크(LAN) 전송만 허용하도록 안전장치를 추가했습니다.',
+            '<strong>설치 통신 안정성 개선</strong> 및 불필요 경고 문구(<code>already freed buffer</code>) 숨김 처리.'
+          ],
+          en: [
+            '<strong>Blocked Slow USB 2.0 Backups/Restores:</strong> Enforces fast USB 3.0 wired or high-speed LAN transfers.',
+            '<strong>Improved Flashing Stability</strong> and hid noisy harmless log messages (<code>already freed buffer</code>).'
+          ]
+        }
+      }
+    ]
+  },
+  {
+    ver: 'v1.0', latest: false, tool: 'Prep Tool v1.2.5', date: '2026-12-08',
+    title: { ko: 'Release v1.0 (첫 정식 배포)', en: 'Release v1.0 (Initial Stable Release)' },
+    summary: {
+      ko: '부트로더 잠금 Verified Boot Green · Widevine L1 · 순정/KSU 통합 로컬 OTA · 20초 고속 부팅 · 측면 지문인식 · OneUI_Prep_Tool v1.2.5',
+      en: 'Locked Bootloader Verified Boot Green · Widevine L1 · Unified Local OTA · 20s fast boot · Side Fingerprint · OneUI_Prep_Tool v1.2.5'
+    },
+    sections: [
+      {
+        scope: 'common',
+        items: {
+          ko: [
+            '<strong>부트로더 잠금(Verified Boot Green) · Widevine L1 · SELinux Enforcing 정식 달성:</strong> 삼성 CMS, 갤럭시 스토어, Good Lock 등 Knox 하드웨어 전용(삼성패스·보안폴더)을 제외한 One UI 9 핵심 기능 전체 작동.',
+            '<strong>순정(비루팅)·KernelSU 통합 단일 로컬 OTA 구조</strong> 및 <strong>OneUI_Prep_Tool v1.2.5</strong>(WHQL 9008 드라이버 + 내장 6-LUN EDL 플래셔) 첫 도입.',
+            '<strong>핵심 안정화 및 편의 기능:</strong> 첫 부팅 46초 지연 해결(20초대 고속 부팅) · 안면 인식 잠금 해제 · 순정 ZuiCamera 복구 · RAM Plus 진성 ON/OFF · 적응형 30Hz 유휴 드롭 & 앱별 주사율 · 손날 캡처/노크온/들어서 켜기 · SD카드/OTG · SMB3 파일 공유.'
+          ],
+          en: [
+            '<strong>Locked Bootloader (Verified Boot Green) · Widevine L1 · SELinux Enforcing:</strong> Full One UI 9 core experience (Galaxy Store, Good Lock, DeX, etc.), excluding hardware-Knox-only apps.',
+            '<strong>Unified Stock & KernelSU Local OTA Architecture</strong> plus <strong>OneUI_Prep_Tool v1.2.5</strong> (WHQL 9008 driver + built-in 6-LUN EDL flasher).',
+            '<strong>Core Fixes & Features:</strong> Fixed 46s boot stall (~20s boot), Face Unlock, stock ZuiCamera restored, real RAM Plus ON/OFF, adaptive 30Hz idle drop & per-app refresh rate, Palm Swipe/Double-Tap/Lift-to-Wake, SD/OTG, and SMB3 file sharing.'
+          ]
+        }
+      },
+      {
+        scope: 'y700',
+        items: {
+          ko: [
+            '<code>SM-X840</code> 공식 모델 정합 · 순정 750니트 밝기/자동밝기 곡선 · 전용 하단 독바 RRO · 홀센서 북커버 연동.'
+          ],
+          en: [
+            '<code>SM-X840</code> model alignment · Stock 750-nit brightness & auto-brightness curve · Dedicated hotseat RRO · Native Hall-sensor folio cover.'
+          ]
+        }
+      },
+      {
+        scope: 'yoga',
+        items: {
+          ko: [
+            '<code>SM-X940</code> 공식 모델 정합 · <strong>상단 전원버튼 Goodix 측면 지문인식 완전 활성화</strong> · 순정 650니트 144Hz 밝기/자동밝기 곡선 · 내수(PRC)/글로벌(ROW) 듀얼 리전 지원.'
+          ],
+          en: [
+            '<code>SM-X940</code> model alignment · <strong>Side Power-Button Goodix Fingerprint Fully Enabled</strong> · Stock 650-nit 144Hz brightness curve · Dual PRC/ROW region support.'
+          ]
+        }
+      }
+    ]
+  }
+];
 
-  function applyFilters() {
-    cards.forEach(card => {
-      const verMatch = (curVer === 'all' || card.dataset.ver === curVer);
-      card.classList.toggle('hidden', !verMatch);
-      if (!verMatch) return;
-      card.querySelectorAll('.sec-block').forEach(sec => {
-        const sc = sec.dataset.scope;
-        const devMatch = (curDev === 'all' || sc === 'common' || sc === curDev);
-        sec.classList.toggle('hidden', !devMatch);
-      });
+let curLang = 'ko';
+let curVer = 'all';
+let curDev = 'all';
+const openState = { 'v1.5': true };
+
+function render() {
+  const t = UI[curLang];
+  document.documentElement.lang = curLang;
+  document.title = t.pageTitle;
+  document.getElementById('ui-title').textContent = t.title;
+  document.getElementById('ui-sub').textContent = t.sub;
+  document.getElementById('leg-common').textContent = t.legCommon;
+  document.getElementById('lbl-ver').textContent = t.lblVer;
+  document.getElementById('lbl-dev').textContent = t.lblDev;
+  document.getElementById('btn-all-ver').textContent = t.allVer;
+  document.getElementById('btn-v15').textContent = t.v15Tab;
+  document.getElementById('btn-all-dev').textContent = t.allDev;
+
+  const root = document.getElementById('cards-root');
+  root.innerHTML = '';
+
+  RELEASES.forEach(rel => {
+    const verMatch = (curVer === 'all' || curVer === rel.ver);
+    const isOpen = (curVer !== 'all') ? true : !!openState[rel.ver];
+
+    const card = document.createElement('article');
+    card.className = 'card' + (isOpen ? ' open' : '') + (verMatch ? '' : ' hidden');
+    card.dataset.ver = rel.ver;
+
+    const tags = [
+      rel.latest ? `<span class="tag latest">${t.latest}</span>` : '',
+      rel.tool ? `<span class="tag tool">${rel.tool}</span>` : ''
+    ].join('');
+
+    const secHtml = rel.sections.map(sec => {
+      const devMatch = (curDev === 'all' || sec.scope === 'common' || sec.scope === 'tool' || sec.scope === curDev);
+      const [badge, headTxt] = t.secBadge[sec.scope];
+      const fullHead = sec.labelSuffix ? `${headTxt} ${sec.labelSuffix}` : headTxt;
+      const lis = sec.items[curLang].map(i => `<li>${i}</li>`).join('');
+      return `
+        <section class="sec-block ${sec.scope}${devMatch ? '' : ' hidden'}" data-scope="${sec.scope}">
+          <div class="sec-head"><span class="dev-badge">${badge}</span> ${fullHead}</div>
+          <ul>${lis}</ul>
+        </section>`;
+    }).join('');
+
+    const noteHtml = rel.note ? `<div class="note-box">${rel.note[curLang]}</div>` : '';
+
+    card.innerHTML = `
+      <button class="ver-toggle" type="button" aria-expanded="${isOpen}">
+        <h2 class="ver-title">${rel.title[curLang]}</h2>
+        ${tags}
+        <span class="date">${rel.date}</span>
+        <span class="chev">▾</span>
+        <div class="ver-summary">${rel.summary[curLang]}</div>
+      </button>
+      <div class="card-body">
+        ${secHtml}
+        ${noteHtml}
+      </div>`;
+
+    card.querySelector('.ver-toggle').addEventListener('click', () => {
+      const next = !card.classList.contains('open');
+      openState[rel.ver] = next;
+      card.classList.toggle('open', next);
+      card.querySelector('.ver-toggle').setAttribute('aria-expanded', String(next));
+      updateToggleAllLabel();
     });
-  }
 
-  verBtns.forEach(btn => btn.addEventListener('click', () => {
-    verBtns.forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    curVer = btn.dataset.ver;
-    applyFilters();
-  }));
+    root.appendChild(card);
+  });
 
-  devBtns.forEach(btn => btn.addEventListener('click', () => {
-    devBtns.forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    curDev = btn.dataset.dev;
-    applyFilters();
-  }));
+  document.getElementById('info-card').innerHTML =
+    `<h3>${t.infoTitle}</h3><ul>${t.infoItems.map(i => `<li>${i}</li>`).join('')}</ul>`;
 
-  const qp = new URLSearchParams(location.search);
-  const initVer = qp.get('ver') || (location.hash ? location.hash.slice(1) : '');
-  const initDev = qp.get('dev') || '';
-  if (initVer) {
-    const vb = document.querySelector(`#ver-tabs .pill[data-ver="${initVer}"]`);
-    if (vb) vb.click();
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === curLang));
+  updateToggleAllLabel();
+}
+
+function updateToggleAllLabel() {
+  const t = UI[curLang];
+  const visible = [...document.querySelectorAll('.card:not(.hidden)')];
+  const allOpen = visible.length > 0 && visible.every(c => c.classList.contains('open'));
+  const btn = document.getElementById('btn-toggle-all');
+  btn.textContent = allOpen ? t.collapseAll : t.expandAll;
+  btn.dataset.mode = allOpen ? 'collapse' : 'expand';
+}
+
+document.querySelectorAll('.lang-btn').forEach(btn => btn.addEventListener('click', () => {
+  curLang = btn.dataset.lang;
+  try { localStorage.setItem('oneui_changelog_lang', curLang); } catch (_) {}
+  render();
+}));
+
+document.querySelectorAll('#ver-tabs .pill').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('#ver-tabs .pill').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  curVer = btn.dataset.ver;
+  render();
+}));
+
+document.querySelectorAll('#dev-tabs .pill[data-dev]').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('#dev-tabs .pill[data-dev]').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  curDev = btn.dataset.dev;
+  render();
+}));
+
+document.getElementById('btn-toggle-all').addEventListener('click', (e) => {
+  const expand = e.currentTarget.dataset.mode === 'expand';
+  RELEASES.forEach(r => { openState[r.ver] = expand; });
+  render();
+});
+
+// Init from URL query (?lang=en&ver=v1.5&dev=y700) or saved preference (default: ko)
+const qp = new URLSearchParams(location.search);
+const savedLang = (() => { try { return localStorage.getItem('oneui_changelog_lang'); } catch (_) { return null; } })();
+if (qp.get('lang') === 'en' || qp.get('lang') === 'ko') {
+  curLang = qp.get('lang');
+} else if (savedLang === 'en' || savedLang === 'ko') {
+  curLang = savedLang;
+}
+if (qp.get('ver')) {
+  const vb = document.querySelector(`#ver-tabs .pill[data-ver="${qp.get('ver')}"]`);
+  if (vb) {
+    document.querySelectorAll('#ver-tabs .pill').forEach(b => b.classList.remove('active'));
+    vb.classList.add('active');
+    curVer = qp.get('ver');
   }
-  if (initDev) {
-    const db = document.querySelector(`#dev-tabs .pill[data-dev="${initDev}"]`);
-    if (db) db.click();
+}
+if (qp.get('dev')) {
+  const db = document.querySelector(`#dev-tabs .pill[data-dev="${qp.get('dev')}"]`);
+  if (db) {
+    document.querySelectorAll('#dev-tabs .pill[data-dev]').forEach(b => b.classList.remove('active'));
+    db.classList.add('active');
+    curDev = qp.get('dev');
   }
+}
+render();
 </script>
 </body>
 </html>
