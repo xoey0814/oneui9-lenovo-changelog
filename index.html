@@ -285,7 +285,7 @@ const UI = {
     infoTitle: '이용 안내 & 유의사항',
     infoItems: [
       '<strong>설치 방법:</strong> 풀펌웨어 동봉 <code>사용방법_필독.txt</code>를 먼저 꼭 읽어주세요. 작업 전 중요 데이터 백업은 필수이며, 모든 설치·사용은 본인 책임 하에 진행합니다.',
-      '<strong>지원 범위:</strong> 갤럭시 스토어, Good Lock, DeX, 세컨드 스크린 등 삼성 Knox 하드웨어 전용(삼성패스·보안폴더·비공개 폴더)을 제외한 One UI 핵심 기능이 정상 작동합니다.',
+      '<strong>지원 범위:</strong> 갤럭시 스토어, Good Lock, DeX, 세컨드 스크린 등 One UI 대부분의 핵심 기능이 정상 작동합니다. 단, <strong>삼성 Knox 관련 서비스</strong>(삼성패스·보안폴더·비공개 폴더 등), <strong>퍼스널 데이터 인텔리전스</strong>(Knox 의존), <strong>온디바이스 오프라인 AI 기능</strong>(원본 SM-X840/SM-X940이 미디어텍 기반이라 스냅드래곤용 오프라인 AI를 갤럭시 스토어에서 받을 수 없어 업데이트 표시 차단)은 제외됩니다.',
       '<strong>PC 세컨드 스크린 터치 팁:</strong> 윈도우 <code>Win+K</code> 연결 화면에서 <em>\'이 디바이스에서 마우스, 키보드, 터치 및 펜 입력 허용\'</em> 체크박스를 켜 주세요.'
     ]
   },
@@ -311,7 +311,7 @@ const UI = {
     infoTitle: 'Usage Notes & Disclaimer',
     infoItems: [
       '<strong>Installation:</strong> Please read the bundled installation guide (<code>사용방법_필독.txt</code>) before flashing. Always back up important data first; install and use at your own risk.',
-      '<strong>Feature Coverage:</strong> Core One UI features (Galaxy Store, Good Lock, DeX, Second Screen, etc.) work normally, excluding hardware-Knox-dependent features (Samsung Pass, Secure Folder, Private Album).',
+      '<strong>Feature Coverage:</strong> Most core One UI features (Galaxy Store, Good Lock, DeX, Second Screen, etc.) work normally, excluding <strong>Samsung Knox-dependent services</strong> (Samsung Pass, Secure Folder, Private Album), <strong>Personal Data Intelligence</strong> (Knox-dependent), and <strong>on-device Offline AI</strong> (blocked from Galaxy Store updates because the base SM-X840/SM-X940 firmware targets MediaTek rather than Snapdragon).',
       '<strong>Windows Second Screen Touch Tip:</strong> On your PC (<code>Win+K</code> cast menu), enable <em>"Allow mouse, keyboard, touch, and pen input from this device"</em>.'
     ]
   }
@@ -635,12 +635,12 @@ const RELEASES = [
         scope: 'common',
         items: {
           ko: [
-            '<strong>부트로더 잠금(Verified Boot Green) · Widevine L1 · SELinux Enforcing 정식 달성:</strong> 삼성 CMS, 갤럭시 스토어, Good Lock 등 Knox 하드웨어 전용(삼성패스·보안폴더)을 제외한 One UI 9 핵심 기능 전체 작동.',
+            '<strong>부트로더 잠금(Verified Boot Green) · Widevine L1 · SELinux Enforcing 정식 달성:</strong> 삼성 CMS, 갤럭시 스토어, Good Lock 등 Knox 관련 서비스·퍼스널 데이터 인텔리전스·오프라인 AI를 제외한 대부분의 One UI 9 핵심 기능 작동.',
             '<strong>순정(비루팅)·KernelSU 통합 단일 로컬 OTA 구조</strong> 및 <strong>OneUI_Prep_Tool v1.2.5</strong>(WHQL 9008 드라이버 + 내장 6-LUN EDL 플래셔) 첫 도입.',
             '<strong>핵심 안정화 및 편의 기능:</strong> 첫 부팅 46초 지연 해결(20초대 고속 부팅) · 안면 인식 잠금 해제 · 순정 ZuiCamera 복구 · RAM Plus 진성 ON/OFF · 적응형 30Hz 유휴 드롭 & 앱별 주사율 · 손날 캡처/노크온/들어서 켜기 · SD카드/OTG · SMB3 파일 공유.'
           ],
           en: [
-            '<strong>Locked Bootloader (Verified Boot Green) · Widevine L1 · SELinux Enforcing:</strong> Full One UI 9 core experience (Galaxy Store, Good Lock, DeX, etc.), excluding hardware-Knox-only apps.',
+            '<strong>Locked Bootloader (Verified Boot Green) · Widevine L1 · SELinux Enforcing:</strong> Most core One UI 9 features (Galaxy Store, Good Lock, DeX, etc.) working, excluding Knox services, Personal Data Intelligence, and on-device Offline AI.',
             '<strong>Unified Stock & KernelSU Local OTA Architecture</strong> plus <strong>OneUI_Prep_Tool v1.2.5</strong> (WHQL 9008 driver + built-in 6-LUN EDL flasher).',
             '<strong>Core Fixes & Features:</strong> Fixed 46s boot stall (~20s boot), Face Unlock, stock ZuiCamera restored, real RAM Plus ON/OFF, adaptive 30Hz idle drop & per-app refresh rate, Palm Swipe/Double-Tap/Lift-to-Wake, SD/OTG, and SMB3 file sharing.'
           ]
