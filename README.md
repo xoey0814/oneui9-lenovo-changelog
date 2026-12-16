@@ -1,148 +1,186 @@
-# One UI 9.0 (Android 17) Lenovo 포팅 패치내역 (`v1.0` ~ `v1.5`)
+# One UI 9.0 (Android 17) Lenovo Tablet Port — Changelog
 
-> **지원 기기:** **Lenovo Legion Y700 4Gen (`TB322FC`)** · **YogaPad Pro 12.7 (`TB520FU`)**  
-> **핵심 특징:** 부트로더 잠금(`Verified Boot Green`) · Widevine L1 · SELinux Enforcing · 순정(비루팅)/KernelSU 공용 통합 로컬 OTA · `OneUI_Prep_Tool` 내장 6-LUN EDL 플래셔
+> **Supported Devices:** **Lenovo Legion Y700 4Gen (`TB322FC`)** · **YogaPad Pro 12.7 (`TB520FU`)**  
+> Locked Bootloader (`Verified Boot Green`) · Widevine L1 · SELinux Enforcing · Unified Local OTA (Stock & KernelSU)
 
----
-
-## 빠른 이동
-- [Release v1.5 (최신, 2026-12-16)](#release-v15-2026-12-16)
-- [Release v1.4 (2026-12-15)](#release-v14-2026-12-15)
-- [Release v1.3 (2026-12-14)](#release-v13-2026-12-14)
-- [Release v1.2 (2026-12-10)](#release-v12-2026-12-10)
-- [Release v1.1 (2026-12-09)](#release-v11-2026-12-09)
-- [Release v1.0 (2026-12-08)](#release-v10-2026-12-08)
-- [이용 안내 & 오픈소스 라이선스](#이용-안내--오픈소스-라이선스)
+> 💡 **더 깔끔한 웹 버전 (기기 필터 · 한국어/English 전환 지원):** GitHub Pages 활성화 후 `https://<username>.github.io/<repo>/` 에서 확인하세요.
 
 ---
 
-## Release v1.5 (2026-12-16)
+## 한국어 패치내역 (버전을 클릭해 펼치기)
 
-### 양 기기 공통
-- **로컬 OTA 무한 재부팅·비행기모드 먹통 3단계 근본 해결:** 재부팅 전 앱 사전 최적화(Pre-reboot Dexopt), 안전 체크포인트, 삼성 복구모드 오작동 차단 적용. '지금 다시 시작' 한 번으로 약 20초 만에 데이터·앱 그대로 정상 부팅.
-- **북커버(폴리오 커버) 삼성 순정 메뉴 일원화:** 펜 설정 내 중복 '폴리오 커버' 메뉴 제거 → `[설정 → 유용한 기능 → 액세서리]`의 '화면을 자동으로 켜고 끄기'·'자동 잠금해제' 직접 연동 (OFF 시 센서 즉시 해제, 비보안 스와이프 잠금만 자동 해제).
-- **주사율 고정모드 앱별 설정 지원 & 최적화모드 전환 개선:** 고정모드(예: 120Hz)에서도 앱별 주사율(예: 60Hz) 정상 적용·복귀, 최적화모드 홈↔앱 전환 부드러움 개선(터치 종료 직후 120→60→30Hz 절전 유지). 유휴 폴링 제거로 10분+ 딥슬립 `0 mAh`·CPU `0.0~0.1%` 확인.
-- **기본 홈·하단 독바 아이콘 크기 확대 & 가로모드/Home Up 1:1 동기화:** 기본 아이콘 크기 약 14~15% 확대, 가로 모드 독바 미적용 버그 수정, Good Lock Home Up 크기 변경 시 세로·가로 모두 독바 1:1 동기화.
-- **블루투스 오디오 호환성 영구 유지:** v1.4 BT 오디오(AAC/LDAC/게임 무음 방지) 패치가 향후 모든 업데이트에서 자동 유지되도록 개선.
+<details open>
+<summary><strong>Release v1.5 (2026-12-16 · 최신 · Prep Tool v1.3.1)</strong> — OTA 무한부팅 해결 · 북커버 순정 일원화 · 고정모드 앱별 주사율 · 홈/독바 확대 · 요가패드 롤백 0 초기화</summary>
 
-### YogaPad Pro 12.7 (`TB520FU`) 전용
-- **`OneUI_Prep_Tool v1.3.1` — 고보안패치(픽셀OS 11월 등) 롤백 인덱스 0 자동 초기화:** `lapiSwitch`(GPLv3) 이식으로 부트로더 잠금 상태에서 상위 보안패치 감지 시 자동 안내·활성화. 원클릭으로 롤백 0 초기화 → 순정 리커버리 원복 → One UI 9(8월) 연속 설치. (공식 OTA 정상 수신 · 순정 8월 복원권 유지 · NO-WIPE 호환 · 언락 기기 자동 차단)
-- **비공식 펜 `AP602U`(Tab Pen Pro 2) 진동 & 엄지 더블클릭 대폭 개선:** PixelOS 최신 코드 대조로 BLE GATT 타임아웃 끊김 방지, 필기 진동 활성화, 호버 종료 직전 진동 끊김 수정 및 엄지 버튼 더블클릭 보강. *(공식 전용 펜: `AP600U` / 후면 테일 버튼 미지원)*
+#### 양 기기 공통
+- **로컬 OTA 무한 재부팅·비행기모드 먹통 3단계 근본 해결:** Pre-reboot Dexopt + 안전 체크포인트 + 삼성 복구모드 오작동 차단 → '지금 다시 시작' 1회로 약 20초 만에 데이터·앱 그대로 정상 부팅.
+- **북커버(폴리오 커버) 삼성 순정 메뉴 일원화:** 펜 설정 중복 제거 → `[설정 → 유용한 기능 → 액세서리]`('화면을 자동으로 켜고 끄기'·'자동 잠금해제') 직접 연동, OFF 시 센서 즉시 해제.
+- **주사율 고정모드 앱별 설정 지원 & 최적화모드 전환 개선:** 고정모드에서도 앱별 주사율 적용·복귀, 최적화모드 홈↔앱 전환 부드러움 개선(절전 즉시 하강 유지), 유휴 폴링 제거로 10분+ 딥슬립 `0 mAh` 확인.
+- **기본 홈·하단 독바 아이콘 확대(+14~15%) & 가로모드/Home Up 1:1 동기화.**
+- **블루투스 오디오 호환성 영구 유지** (AAC/LDAC/게임 무음 방지 패치 향후 자동 유지).
 
-### PC 설치 도구 (`OneUI_Prep_Tool v1.3.1`)
-- One UI 홈 화면 배열·퀵패널 구성·주요 시스템 설정 백업/복원 보강, 전체 소스 및 GPLv3 라이선스 동봉. *(롤백 초기화 불필요 기기 및 Y700 4Gen에서는 자동 비활성화)*
+#### YogaPad Pro 12.7 (`TB520FU`) 전용
+- **`OneUI_Prep_Tool v1.3.1` — 고보안패치(픽셀OS 11월 등) 롤백 인덱스 0 자동 초기화:** `lapiSwitch`(GPLv3) 이식, 원클릭 롤백 0 초기화 → 순정 리커버리 원복 → One UI 9(8월) 연속 설치. (공식 OTA 수신·순정 8월 복원권 유지·NO-WIPE 호환·언락 차단)
+- **비공식 펜 `AP602U`(Tab Pen Pro 2) 진동 & 엄지 더블클릭 대폭 개선:** PixelOS 최신 코드 대조 GATT 끊김·호버 종료 진동 꺼짐 수정. *(공식 펜 `AP600U` / 후면 테일 버튼 미지원)*
 
-> **참고:** v1.4→v1.5 로컬 OTA(Y700 4Gen 약 69MB / YogaPad Pro 12.7 통합 약 55MB, 순정/KSU 공용). 비공개 폴더(Knox 의존)·삼성 듀얼 오디오(SW 출력 모듈 부재)는 미지원 확정. Play Integrity 우회는 루팅 후 [주딱 가이드 글](https://gall.dcinside.com/mgallery/board/view/?id=andtabcus&no=26488) 참고.
+#### PC 도구 (`OneUI_Prep_Tool v1.3.1`) & 참고
+- One UI 홈·퀵패널·주요 설정 백업/복원 보강, 전체 소스·GPLv3 라이선스 동봉.
+- 미지원 확정: 비공개 폴더(Knox 의존), 삼성 듀얼 오디오(SW 출력 모듈 부재).
+- Play Integrity 우회는 루팅 후 [주딱 가이드 글](https://gall.dcinside.com/mgallery/board/view/?id=andtabcus&no=26488) 참고.
 
----
+</details>
 
-## Release v1.4 (2026-12-15)
+<details>
+<summary><strong>Release v1.4 (2026-12-15)</strong> — BT 게임 오디오·AAC/LDAC · Dolby Atmos · 외장 모니터/DeX 터치패드 · 게임 부스터 FPS · 요가패드 통합 OTA</summary>
 
-### 양 기기 공통
-- **블루투스 게임 오디오 먹통·지지직·무음 전면 해결 & AAC/LDAC 복구:** 음악·영상 후 게임 진입 시 무음, 볼륨 조절 시 지지직거림 해결 및 AAC·LDAC 복구(에어팟·버즈2/3/4 프로·샥즈 정상 출력 / 충돌 원인 SSC·UHQ 비활성화).
-- **Dolby Atmos (돌비 애트모스) 정상 복구:** Apple Music 등 지원 앱에서 공간 음향 정상 재생.
-- **외장 모니터(USB-C DP) 정상화 & 메뉴 재배치:** 4K 30Hz 고정·1/4 축소 잘림 해결 → **4K 60Hz / QHD·FHD 120Hz** 실제 출력, `[외부 디스플레이]` 메뉴를 `[디스플레이]`·`[유용한 기능]`에 직관 배치. *(4K 60Hz 복귀 시 화면 미출력이면 '유지' 후 케이블 1회 재연결)*
-- **삼성 DeX 터치패드 커서 완전 복구:** DeX 확장 모드 '태블릿을 터치패드로 사용하기' 손가락·펜 커서 정상화.
-- **선명한 화면 고급 설정 색상 튐 해결:** 색온도·RGB 조절 시 노란색↔하얀색 튐 해결 및 '편안하게 화면 보기' 정상화.
-- **편의 기능 보강:** 삼성 게임 부스터 **실시간 FPS 표시 복구** · 레노버 게임 보기(종횡비) 여백 **순수 검정색** 변경 · Play 스토어 '디바이스 케어' 업데이트 불가 항목 루팅 없이 숨김 · 화면 자동 꺼짐 **'30분'·'사용 안 함(무제한)'** 추가.
+#### 양 기기 공통
+- **블루투스 게임 오디오 먹통·지지직·무음 전면 해결 & AAC/LDAC 복구** (에어팟·버즈2/3/4 프로·샥즈 정상 출력 / 충돌 원인 SSC·UHQ 비활성화).
+- **Dolby Atmos (돌비 애트모스) 정상 복구.**
+- **외장 모니터(USB-C DP) 정상화 & DeX 터치패드 커서 완전 복구:** 4K 60Hz / QHD·FHD 120Hz 실제 출력, 1/4 잘림 해결, `[외부 디스플레이]` 메뉴 이동.
+- **선명한 화면 고급 설정 색상 튐 해결** · **삼성 게임 부스터 실시간 FPS 복구** · **레노버 게임 보기 여백 순수 검정색** · **Play 스토어 디바이스 케어 숨김** · **화면 자동 꺼짐 30분/사용 안 함 추가.**
 
-### YogaPad Pro 12.7 (`TB520FU`) 전용
-- **PRC/ROW 단일 통합 Delta OTA 도입:** v1.2→v1.3 설치 루프 완전 해결, 리전 구분 없이 통합 파일 1개로 안전 업데이트 및 정확한 오류 안내.
-- **펜 충전 팝업 1초 무한 깜빡임 수정** 및 `AP602U` 모델명 구분·1차 진동 피드백 보강. *(공식 펜: YogaPad Pro = `AP600U` / Y700 4Gen = `AP500U·AP501U`)*
+#### YogaPad Pro 12.7 (`TB520FU`) 전용
+- **PRC/ROW 단일 통합 Delta OTA 도입** (v1.2→v1.3 설치 루프 해결).
+- **펜 충전 팝업 1초 무한 깜빡임 수정** 및 `AP602U` 모델명·1차 진동 보강.
 
----
+</details>
 
-## Release v1.3 (2026-12-14)
+<details>
+<summary><strong>Release v1.3 (2026-12-14 · Prep Tool v1.2.7)</strong> — Zero-LSPosed 내장 · 갤러리 AI · 대기 배터리 최적화 · 펜/S펜/모니터 통합 · 세컨드 스크린</summary>
 
-### 양 기기 공통
-- **Zero-LSPosed 전 기능 네이티브 내장:** 비루팅 순정 사용자도 별도 모듈 없이 모든 패치·설정 100% 동일 동작.
-- **클린 설치(초기화) 후 USB 파일 전송·디버깅 오류 수정:** 첫 부팅부터 MTP 및 알림 표시, 충전만 모드에서도 USB 디버깅 즉시 연결.
-- **블루투스 음향·LDAC·멀티포인트 개선:** 무음·볼륨 튐·LDAC·버즈4 프로 기기 전환 및 2대 동시 연결 안정화.
-- **갤러리 AI 편집 4모드 정상화:** AI 지우개·생성형 편집(만들기) 등 4가지 AI 기능 정상 작동.
-- **대기 배터리(Deep Doze)·발열 대폭 최적화:** 불필요 BT 기록·멈춘 시스템 작업 정리 및 주사율 복귀 속도 최적화.
-- **통합 설정 & 외부 디스플레이/세컨드 스크린:** `[유용한 기능 → S펜/펜]` 통합 관리, 외부 모니터 60Hz+ 해상도·주사율 조절, PC 삼성 세컨드 스크린 직접 연결 복구.
-- **홈/독바 연동 1차 & 안정화:** 홈·하단 독바 아이콘 크기 연동 1차 적용, 게임 부스터 CPU·GPU·메모리 상태 갱신 복구, 퍼스널 데이터 인텔리전스 강제 종료 대신 미지원 안내 표시.
+#### 양 기기 공통
+- **Zero-LSPosed 전 기능 네이티브 내장** (비루팅 순정 100% 동일 동작).
+- **클린 설치 후 USB MTP·디버깅 오류 수정** · **BT 음향/LDAC/멀티포인트 개선** · **갤러리 AI 4모드 정상화.**
+- **대기 배터리(Deep Doze)·발열 대폭 최적화** · **펜/키보드/S펜/외부 모니터 통합 설정** · **PC 세컨드 스크린 직접 연결 복구** · **홈/독바 연동 1차** · **게임 부스터 CPU/GPU/RAM 갱신 & PDI 크래시 제거.**
+- **`OneUI_Prep_Tool v1.2.7`:** 풀롬 기본값 `WIPE · 순정` 변경 (기존 One UI 9 기기는 자동 `NO-WIPE`).
 
-### Lenovo Legion Y700 4Gen (`TB322FC`) 전용
-- **유튜브 등 영상 일시정지 후 화면 멈춤 해결** (카메라 녹화·고화질 유지).
-- **삼성 '내 파일' 외장 microSD 카드 표시 복구.**
-- **레노버 게임 패널 바깥 화면 터치로 바로 닫기 지원.**
+#### Lenovo Legion Y700 4Gen (`TB322FC`) 전용
+- **유튜브 등 영상 일시정지 후 화면 멈춤 해결** · **삼성 '내 파일' microSD 표시 복구** · **레노버 게임 패널 바깥 터치 닫기.**
 
-### YogaPad Pro 12.7 (`TB520FU`) 전용
-- **레노버 Tab Pen Pro 필기 진동·필기 소리·측면 제스처 & 전용 키보드 매핑 기본 내장.**
-- **대기 배터리 누수 백그라운드 작업 추가 정리.**
-- **2026년 8월 보안패치 유지(순정 복원권 보존)** 및 9월+ 상위 보안패치 기기 사전 경고·차단 적용.
+#### YogaPad Pro 12.7 (`TB520FU`) 전용
+- **Tab Pen Pro 필기 진동·소리·제스처 & 전용 키보드 매핑 내장** · **대기 누수 백그라운드 추가 정리** · **2026-08 보안패치 유지 및 9월+ 사전 경고.**
 
-### PC 설치 도구 (`OneUI_Prep_Tool v1.2.7`)
-- 풀롬 기본값을 신규 설치용 안전한 `초기화(WIPE) · 순정`으로 변경 (기존 One UI 9 기기는 자동 `NO-WIPE` 선택).
+</details>
 
-> **빅스비·구글 음성 호출:** 마이크 버튼 및 화면 켜짐 상태 호출 양 기기 정상 작동 / 화면 꺼짐 상태 호출은 레노버 순정 하드웨어 절전 한계로 미지원.
+<details>
+<summary><strong>Release v1.2 (2026-12-10)</strong> — PIN 영구 잠금 해결 · 게임 부스터/성능모드 · 듀얼 앱 전체 해제 · 펜 120Hz · Wi-Fi 6E</summary>
 
----
+#### 양 기기 공통
+- **PIN/비밀번호 변경 시 영구 잠금 해결** · **삼성 게임 부스터 정상화** · **듀얼 메신저 모든 앱·게임 복제 해제.**
+- **펜 사용 시 120Hz 자동 최적화** · **선명한 화면 RGB 화이트밸런스 수정** · **게임 소리 찢어짐 / `scrcpy` 끊김 / 한국 Wi-Fi 6E 개선.**
 
-## Release v1.2 (2026-12-10)
+#### Lenovo Legion Y700 4Gen (`TB322FC`) 전용
+- **레노버 성능 모드(4.32GHz 등) 정상화** · **레노버 성능 모니터 강제 종료 수정** · **21:9 울트라 와이드 화면 깨짐 해결.**
 
-### 양 기기 공통
-- **잠금화면 PIN/비밀번호 변경 시 영구 잠금 해결** (재부팅 유지).
-- **삼성 게임 부스터 기기 정상 인식 및 동작 복구.**
-- **삼성 '듀얼 메신저' 전체 앱·게임 제한 해제** (원하는 모든 앱·게임 2개 복제 설치).
-- **전용 펜 사용 시 주사율 120Hz 자동 최적화** (6초 미사용 시 원래 주사율 자동 복귀).
-- **'선명한 화면' 고급 화이트밸런스(RGB) 실제 반영 수정** ('자연스러운 화면' 원본 유지).
-- **게임 소리 찢어짐 개선** · **PC 화면 미러링(`scrcpy`) 끊김 개선** · **한국 와이파이 및 6GHz(Wi-Fi 6E) 지원 개선**(Y700 4Gen은 반응 속도·안정성 추가 향상).
+#### YogaPad Pro 12.7 (`TB520FU`) 전용
+- **어두운 곳 오동작 방지 팝업 해결** · **퀵쉐어 실패 해결** · **빅스비 먹통 수정** · **전용 키보드 오른쪽 Alt 한/영 전환** · **충전 바이패스 실기 검증 완료.**
 
-### Lenovo Legion Y700 4Gen (`TB322FC`) 전용
-- **레노버 성능 모드(터보/균형/절전) 실제 최대 성능 작동 정상화.**
-- **레노버 성능 모니터(FPS·온도·CPU HUD) 강제 종료 수정.**
-- **울트라 와이드(21:9) 화면 깨짐 해결** (상단바·UI 찌그러짐 없이 해당 게임만 비율 조절).
+</details>
 
-### YogaPad Pro 12.7 (`TB520FU`) 전용
-- **어두운 곳 '오동작 방지' 팝업 반복 노출 해결.**
-- **삼성 퀵쉐어(Quick Share) 파일 전송 실패 해결.**
-- **빅스비 음성 먹통 해결 및 마이크 버튼 음성 명령 정상화.**
-- **전용 키보드 오른쪽 Alt 한/영 전환 적용** · **충전 바이패스 실기기 최종 검증 완료.**
+<details>
+<summary><strong>Release v1.1 (2026-12-09 · Prep Tool v1.2.6)</strong> — USB 디버깅 OFF MTP 해결 · 충전 바이패스 개선 · 60% 충전 제한 해제</summary>
 
----
+#### 양 기기 공통
+- **USB 디버깅 OFF 상태 PC 파일 전송(MTP) 잠김·끊김 해결** · **충전 바이패스 전면 개선** · **기존 ZUI 60% 충전 제한 자동 해제.**
+- **`OneUI_Prep_Tool v1.2.6`:** 느린 USB 2.0 백업 차단(USB 3.0 / LAN 전용), 통신 안정화 및 불필요 경고 숨김.
 
-## Release v1.1 (2026-12-09)
+#### Lenovo Legion Y700 4Gen (`TB322FC`) 전용
+- **레노버 게임 도우미 UI 쏠림·겹침 수정.**
 
-### 양 기기 공통
-- **USB 디버깅 OFF 상태 PC 파일 전송(MTP) 잠김·끊김·재인식 해결.**
-- **충전 바이패스 전면 개선:** 삼성 게임 부스터·앱별 설정·레노버 게임 도우미 어디서 켜든 정상 작동.
-- **기존 레노버 순정(ZUI) '60% 충전 제한' 자동 초기화·해제.**
+#### YogaPad Pro 12.7 (`TB520FU`) 전용
+- **전용 펜(`AP600U`) 및 키보드 한/영 키 초기 지원 추가** *(v1.2~v1.3에서 완성)*.
 
-### Lenovo Legion Y700 4Gen (`TB322FC`) 전용
-- **레노버 게임 도우미 UI 쏠림·겹침 화면 깨짐 수정.**
+</details>
 
-### YogaPad Pro 12.7 (`TB520FU`) 전용
-- **전용 펜(`AP600U`) 및 전용 키보드 한/영 키 초기 지원 추가** *(v1.2~v1.3에서 실기기 검증·완성).*
+<details>
+<summary><strong>Release v1.0 (2026-12-08 · 첫 정식 배포 · Prep Tool v1.2.5)</strong> — Verified Boot Green · Widevine L1 · 통합 로컬 OTA · 고속 부팅</summary>
 
-### PC 설치 도구 (`OneUI_Prep_Tool v1.2.6`)
-- 느린 USB 2.0 백업/복원 차단(USB 3.0 / 고속 LAN 전용), 통신 안정성 개선 및 불필요 경고 문구(`already freed buffer`) 숨김.
+#### 양 기기 공통
+- **부트로더 잠금(`Verified Boot Green`) · Widevine L1 · SELinux Enforcing 정식 달성** (Knox 전용 앱 제외 One UI 핵심 기능 전체 작동).
+- **순정/KernelSU 통합 단일 로컬 OTA** & **`OneUI_Prep_Tool v1.2.5`**(9008 드라이버 + 내장 6-LUN EDL 플래셔).
+- 첫 부팅 46초 지연 해결(20초대 부팅) · 안면 인식 · 순정 ZuiCamera · RAM Plus 진성 ON/OFF · 30Hz 유휴 드롭 & 앱별 주사율 · 제스처 · SD/OTG · SMB3.
+
+#### Lenovo Legion Y700 4Gen (`TB322FC`) 전용
+- `SM-X840` 모델 정합 · 순정 750니트 밝기/자동밝기 곡선 · 전용 독바 RRO · 홀센서 북커버.
+
+#### YogaPad Pro 12.7 (`TB520FU`) 전용
+- `SM-X940` 모델 정합 · **상단 전원버튼 Goodix 측면 지문인식 완전 활성화** · 순정 650니트 144Hz 밝기 곡선 · PRC/ROW 듀얼 리전 지원.
+
+</details>
 
 ---
 
-## Release v1.0 (2026-12-08)
+## English Changelog (Click to Expand)
 
-### 양 기기 공통
-- **부트로더 잠금(`Verified Boot Green`) · Widevine L1 · SELinux Enforcing 첫 정식 달성:** Knox 하드웨어 전용(삼성패스·보안폴더) 제외 One UI 핵심 기능 전체 작동.
-- **순정(비루팅)·KernelSU 통합 단일 로컬 OTA 구조** & **`OneUI_Prep_Tool v1.2.5`**(WHQL 9008 드라이버 + 내장 6-LUN EDL 플래셔) 도입.
-- **핵심 안정화:** 첫 부팅 46초 지연 해결(20초대 고속 부팅) · 안면 인식 잠금 해제 · 순정 ZuiCamera 복구 · RAM Plus 진성 ON/OFF · 적응형 30Hz 유휴 드롭 & 앱별 주사율 · 손날 캡처/노크온/들어서 켜기 · SD카드/OTG · SMB3 파일 공유.
+<details>
+<summary><strong>🌐 View Full English Changelog (v1.0 ~ v1.5)</strong></summary>
 
-### Lenovo Legion Y700 4Gen (`TB322FC`) 전용
-- `SM-X840` 공식 모델 정합 · 순정 750니트 밝기/자동밝기 곡선 · 전용 하단 독바 RRO · 홀센서 북커버 연동.
+<br>
 
-### YogaPad Pro 12.7 (`TB520FU`) 전용
-- `SM-X940` 공식 모델 정합 · **상단 전원버튼 Goodix 측면 지문인식 완전 활성화** · 순정 650니트 144Hz 밝기/자동밝기 곡선 · 내수(PRC)/글로벌(ROW) 듀얼 리전 지원.
+<details>
+<summary><strong>Release v1.5 (2026-12-16 · Latest · Prep Tool v1.3.1)</strong> — Local OTA Bootloop Fix · Native Folio Cover · Fixed-Mode Per-App RR · Larger Home/Dock Icons · YogaPad Rollback-0 Reset</summary>
+
+- **Common:** 3-layer Local OTA fix (Pre-reboot Dexopt + checkpoint + RescueParty neutralization — clean ~20s single reboot); native Samsung Folio Cover settings under `Advanced features → Accessories`; per-app refresh rate in Fixed mode + smoother Adaptive transitions (`0 mAh` 10-min deep sleep); +14–15% larger default Home/Dock icons with landscape & Home Up 1:1 sync; future-proof BT audio policy.
+- **YogaPad Pro 12.7 (`TB520FU`):** `OneUI_Prep_Tool v1.3.1` automatic RPMB rollback-0 reset (`lapiSwitch` GPLv3) for locked higher-SPL devices (PixelOS / newer ZUI); improved unofficial `AP602U` BLE GATT, haptics & thumb double-tap.
+- **PC Tool (`v1.3.1`):** Enhanced One UI Home/Quick Panel/settings backup & restore with full open-source code & GPLv3 license.
+
+</details>
+
+<details>
+<summary><strong>Release v1.4 (2026-12-15)</strong> — BT Game Audio & AAC/LDAC · Dolby Atmos · External Monitor & DeX Touchpad · Game Booster FPS · Unified YogaPad OTA</summary>
+
+- **Common:** Fixed BT game audio silence/crackling and restored AAC/LDAC; restored Dolby Atmos (`eac3-joc`); fixed USB-C DP external display scaling (4K 60Hz / QHD & FHD 120Hz) and DeX touchpad cursor; fixed Vivid advanced color flicker; restored Game Booster live FPS; pure-black Game View margins; hid blocked Device Care in Play Store; added 30-min/Never screen timeout.
+- **YogaPad Pro 12.7 (`TB520FU`):** Unified PRC+ROW Delta OTA (fixed v1.2→v1.3 loop); fixed 1-sec stylus charging popup flicker & initial `AP602U` support.
+
+</details>
+
+<details>
+<summary><strong>Release v1.3 (2026-12-14 · Prep Tool v1.2.7)</strong> — Zero-LSPosed Native Build · Gallery AI · Deep Doze Optimization · Unified Pen/Display Settings · Second Screen</summary>
+
+- **Common:** All features built natively without LSPosed/root; fixed clean-flash USB MTP & debugging; improved BT/LDAC/multipoint; restored all 4 Gallery AI modes; major Deep Doze standby optimization; unified Pen/S-Pen/External Display settings; fixed Windows Second Screen; initial Home/Dock sync & Game Booster telemetry.
+- **Lenovo Legion Y700 4Gen (`TB322FC`):** Fixed video pause-resume freeze; restored microSD in Samsung My Files; tap-outside to close Lenovo Game Panel.
+- **YogaPad Pro 12.7 (`TB520FU`):** Built-in Tab Pen Pro haptics/sound/gestures & keyboard mapping; extra standby drain cleanup; preserved Aug 2026 SPL track.
+
+</details>
+
+<details>
+<summary><strong>Release v1.2 (2026-12-10)</strong> — PIN Lockout Fix · Game Booster & Performance Modes · All-App Dual Messenger · Pen 120Hz · Wi-Fi 6E</summary>
+
+- **Common:** Fixed PIN/password change lockout; restored Samsung Game Booster; unlocked Dual Messenger for all apps/games; auto 120Hz stylus mode; fixed Vivid RGB white balance; improved game audio, `scrcpy`, and KR/6GHz Wi-Fi.
+- **Lenovo Legion Y700 4Gen (`TB322FC`):** Fixed Lenovo Performance Modes (4.32 GHz), Performance Monitor crash, and 21:9 Ultrawide scaling.
+- **YogaPad Pro 12.7 (`TB520FU`):** Fixed low-light accidental touch popups, Quick Share, Bixby audio, Right-Alt key toggle, and verified bypass charging.
+
+</details>
+
+<details>
+<summary><strong>Release v1.1 (2026-12-09 · Prep Tool v1.2.6)</strong> — MTP Without USB Debugging · Bypass Charging · Clear ZUI 60% Cap</summary>
+
+- **Common:** Fixed PC MTP disconnects/locks with USB Debugging OFF; overhauled bypass charging; auto-cleared legacy ZUI 60% charge cap; `Prep Tool v1.2.6` USB 3.0/LAN enforcement.
+- **Lenovo Legion Y700 4Gen (`TB322FC`):** Fixed Lenovo Game Assistant UI alignment.
+- **YogaPad Pro 12.7 (`TB520FU`):** Initial `AP600U` stylus & keyboard language-key support.
+
+</details>
+
+<details>
+<summary><strong>Release v1.0 (2026-12-08 · Initial Release · Prep Tool v1.2.5)</strong> — Verified Boot Green · Widevine L1 · Unified Local OTA · Fast Boot</summary>
+
+- **Common:** Locked Bootloader (`Verified Boot Green`), Widevine L1, SELinux Enforcing, unified Stock/KSU local OTA, `OneUI_Prep_Tool v1.2.5`, ~20s boot fix, Face Unlock, ZuiCamera, real RAM Plus, 30Hz idle drop, gestures, SD/OTG, SMB3.
+- **Lenovo Legion Y700 4Gen (`TB322FC`):** `SM-X840` alignment, stock 750-nit brightness curve, hotseat RRO, Hall-sensor folio cover.
+- **YogaPad Pro 12.7 (`TB520FU`):** `SM-X940` alignment, working Goodix side fingerprint sensor, stock 650-nit 144Hz brightness curve, PRC/ROW dual region.
+
+</details>
+
+</details>
 
 ---
 
-## 이용 안내 & 오픈소스 라이선스
-- 설치 전 풀펌웨어 동봉 `사용방법_필독.txt`를 꼭 확인하시고 중요 데이터를 백업하세요. (모든 설치·사용은 본인 책임 하에 진행)
-- **PC 세컨드 스크린 터치 팁:** 윈도우 `Win+K` 연결 화면에서 *'이 디바이스에서 마우스, 키보드, 터치 및 펜 입력 허용'* 체크를 켜 주세요.
+## Open Source Credits
 
-### Open Source Credits
-- **[LTBox](https://github.com/miner7222/LTBox)** (`miner7222`, GPL-3.0) — `OneUI_Prep_Tool` EDL(9008) 6-LUN 플래싱·`persist` 보호 설계 기반 및 호환성
-- **[DynoBox](https://github.com/miner7222/DynoBox)** (`miner7222`, Apache-2.0) — One UI 9.0 6-LUN EDL 동적 `super` 파티션 패키징 및 매니페스트(`dynobox-manifest.json`) 구성
-- **[lapiSwitch](https://github.com/corrupt3904/lapiSwitch)** (`corrupt3904` / `miner7222`, GPL-3.0-or-later) — `TB520FU` RPMB 롤백 인덱스 0 초기화 엔진
-- **[TWRP for TB520FU](https://github.com/lenovo-sm8650/android_device_lenovo_TB520FU-twrp)** (`lenovo-sm8650` / `@wnduddld0513`, GPL-3.0) — `TB520FU` 롤백 초기화용 공식 리커버리 이미지
-- **[android_hardware_lenovo](https://github.com/lenovo-sm8650/android_hardware_lenovo)** (`lenovo-sm8650`, Apache-2.0) — 레노버 펜·키보드·북커버 하드웨어 브리지 참조
+| Project | License | Role |
+|---|---|---|
+| [LTBox](https://github.com/miner7222/LTBox) (`miner7222`) | GPL-3.0 | EDL 6-LUN flashing & `persist` protection design/compatibility for `OneUI_Prep_Tool` |
+| [DynoBox](https://github.com/miner7222/DynoBox) (`miner7222`) | Apache-2.0 | 6-LUN dynamic `super` partition repacking & `dynobox-manifest.json` pipeline |
+| [lapiSwitch](https://github.com/corrupt3904/lapiSwitch) (`corrupt3904` / `miner7222`) | GPL-3.0-or-later | `TB520FU` RPMB rollback index 0 reset engine |
+| [TWRP for TB520FU](https://github.com/lenovo-sm8650/android_device_lenovo_TB520FU-twrp) (`lenovo-sm8650`) | GPL-3.0 | Official recovery image used during `TB520FU` rollback reset |
+| [android_hardware_lenovo](https://github.com/lenovo-sm8650/android_hardware_lenovo) (`lenovo-sm8650`) | Apache-2.0 | Lenovo stylus GATT/haptics, keyboard & folio bridge reference |
+| [android_device_lenovo_TB520FU](https://github.com/lenovo-sm8650/android_device_lenovo_TB520FU) (`lenovo-sm8650`) | Apache-2.0 | `TB520FU` stylus keylayout, haptics & device tree reference |
