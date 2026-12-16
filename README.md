@@ -3,7 +3,7 @@
 > **Supported Devices:** **Lenovo Legion Y700 4Gen (`TB322FC`)** · **YogaPad Pro 12.7 (`TB520FU`)**  
 > Locked Bootloader (`Verified Boot Green`) · Widevine L1 · SELinux Enforcing · Unified Local OTA (Stock & KernelSU)
 
-> 💡 **더 깔끔한 웹 버전 (기기 필터 · 한국어/English 전환 지원):** GitHub Pages 활성화 후 `https://<username>.github.io/<repo>/` 에서 확인하세요.
+> 💡 **더 깔끔한 웹 버전 (기기 필터 · 한국어/English 전환 지원):** `https://xoey0814.github.io/oneui9-lenovo-changelog/` 에서 확인하세요.
 
 ---
 
